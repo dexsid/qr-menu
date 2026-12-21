@@ -330,10 +330,10 @@ header nav a:hover:after{transform:scaleX(1);transform-origin:left}
 .phone-bag{background:var(--coffee);transition:background .25s,transform .18s}
 .phone-bag:active{transform:scale(.975)}
 .phone-bag strong{font-variant-numeric:tabular-nums}
-.lang-pick{position:relative;display:flex;align-items:center;line-height:1.2}
-.lang-pick select{appearance:none;cursor:pointer;color:var(--strong);font:600 .71em Onest,sans-serif;border:1px solid #d6cec7;border-radius:2em;padding:.36em 1.35em .36em .7em;background:transparent}
-.lang-pick .ic{position:absolute;right:.32em;width:.73em;height:.73em;pointer-events:none}
-.foodhead{padding:.67em 0 .57em}
+.lang-pick{position:relative;display:flex;align-items:center;line-height:1.2;height:clamp(26px,2.31em,34px)}
+.lang-pick select{appearance:none;cursor:pointer;color:var(--strong);font:600 max(11px,.76em) Onest,sans-serif;border:1px solid #d6cec7;border-radius:2em;padding:0 1.5em 0 .75em;min-width:52px;height:100%;background:transparent}
+.lang-pick .ic{position:absolute;right:.35em;width:max(10px,.73em);height:max(10px,.73em);pointer-events:none}
+.foodhead{padding:.25em 0 .16em}
 .flying-item{position:fixed;z-index:12;border-radius:50%;width:42px;height:42px;object-fit:cover;pointer-events:none;box-shadow:0 4px 9px #2c170d30;left:0;top:0}
 #dishinfo{position:fixed;box-shadow:0 30px 120px -36px #030911bb;inset:0;border:0;margin:auto;max-height:92dvh;max-width:430px;width:91vw;color:var(--strong);background:var(--card);border-radius:26px;overscroll-behavior:contain}
 #dishinfo::backdrop{background:#070c1bb8}
