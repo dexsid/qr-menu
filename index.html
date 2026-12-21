@@ -2,558 +2,154 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c0b0b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcf6ec">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'sha256-/Rgwvl+tNj29+cnCuId/4581uW5dVvYRW7NMCB8FT2A='; font-src 'self' data:">
-<title>QR MENU — интерактивное меню ресторана Seoul Street</title>
-<meta name="description" content="Попробуйте QR-меню для кафе и ресторанов на примере Seoul Street. Соберите заказ, подтвердите оплату в демо-кабинете и посмотрите выручку.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QR Menu — меню с заказом за столиком для кафе и ресторанов</title>
+<meta name="description" content="Гость сканирует QR-код и отправляет заказ с телефона. Администратор видит состав, стол и сумму. Попробуйте QR Menu для ресторанов и кафе Казахстана.">
 <link rel="canonical" href="https://dexsid.github.io/qr-menu/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="QR MENU × Seoul Street — меню ресторана в вашем телефоне">
-<meta property="og:description" content="От выбора блюда до подтверждения оплаты. Попробуйте интерактивное QR-меню со стороны гостя и владельца.">
+<meta property="og:title" content="QR Menu — ваше меню принимает заказы">
+<meta property="og:description" content="Попробуйте QR-меню глазами гостя и владельца ресторана. От выбора блюда до отчёта о продажах.">
 <meta property="og:url" content="https://dexsid.github.io/qr-menu/">
-<meta property="og:image" content="https://dexsid.github.io/qr-menu/media/social.jpg">
+<meta property="og:image" content="https://dexsid.github.io/qr-menu/media/menu-preview.jpg">
+<meta property="og:image:alt" content="QR Menu на телефоне рядом с завтраком в кафе">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QR MENU и каменная чаша с пибимпапом Seoul Street">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QR MENU × Seoul Street">
-<meta name="twitter:description" content="Интерактивное демо QR-меню и кабинета ресторана">
-<meta name="twitter:image" content="https://dexsid.github.io/qr-menu/media/social.jpg">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="media/icon.png">
-<link rel="preload" as="image" href="media/bowl.webp" imagesrcset="media/bowl-sm.webp 1120w, media/bowl.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="media/bowl.mp4" as="video" type="video/mp4" crossorigin media="(prefers-reduced-motion: no-preference) and (min-width: 821px)">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR MENU — Seoul Street","description":"Демонстрация электронного меню и кабинета ресторана","url":"https://dexsid.github.io/qr-menu/","image":"https://dexsid.github.io/qr-menu/media/social.jpg","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["ru","en"]}</script>
-<style>@font-face{font-family:Gelasio;font-display:swap;font-weight:400 500;src:url('fonts/gelasio-latin.woff2') format('woff2');unicode-range:U+0000-036F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF}
-@font-face{font-family:Inter;font-display:swap;font-weight:400;src:url('fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-036F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF}
-@font-face{font-family:Inter;font-display:swap;font-weight:400;src:url('fonts/inter-cyrillic.woff2') format('woff2');unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F}
-@font-face{font-family:Montserrat;font-display:swap;font-weight:500;src:url('fonts/montserrat-latin.woff2') format('woff2');unicode-range:U+0000-036F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF}
-@font-face{font-family:Montserrat;font-display:swap;font-weight:500;src:url('fonts/montserrat-cyrillic.woff2') format('woff2');unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F}
-
-:root{color-scheme:dark;--stage:#0c0b0b;--cream:#efe3cf;--accent:#d49a51;--muted:#b6a999;--border:#efe3cf66;--serif:Gelasio,Georgia,serif;--caps:Montserrat,Arial,sans-serif;--u:min(100vw / 1440,100dvh / 810);--m:min(100vw / 390,1.3px);--slide:cubic-bezier(.65,0,.35,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;color:var(--cream);background:var(--stage);font:400 16px Inter,Arial,sans-serif}
-button,a,input{color:inherit;font:inherit}
-button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-a{text-underline-offset:4px}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbd6d;outline-offset:3px}
-svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;display:block}
-button{touch-action:manipulation}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.nav,.track,footer{position:fixed;inset:0}
-.nav,footer{z-index:20;pointer-events:none}
-.nav{height:calc(190 * var(--u))}
-.nav>* ,footer button{pointer-events:auto}
-.bar,.bar nav,.tools,.tabs,.row,.step,.opts,.cap,.links,footer,#consent,#consent>div:last-child,.total,.actions,.item,.controls,.metrics{display:flex;align-items:center}
-.bar{position:absolute;top:0;left:2.65%;right:2.65%;height:calc(100 * var(--u));border-bottom:1px solid #efe3cf47}
-.logo{font:400 calc(31 * var(--u)) var(--serif);letter-spacing:.3em;margin-left:calc(30 * var(--u));white-space:nowrap;padding:10px 0}
-.bar nav{position:absolute;left:37.3%;gap:calc(66 * var(--u))}
-.bar nav button,.tabs button,#lang,footer,.cap,.kicker{font:500 max(12px,calc(16 * var(--u))) var(--caps);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.bar nav button{position:relative;padding:8px 0;color:#dbd1c3}
-.bar nav .active,.bar nav button:hover,.tabs .on,.tabs button:hover{color:var(--cream)}
-.active:after,.line{content:"";position:absolute;bottom:calc(-6 * var(--u));height:2px;background:#c18a43;left:0;right:0}
-.tools{margin-left:auto;gap:calc(23 * var(--u));margin-right:calc(16 * var(--u))}
-#lang{padding:12px;color:#e7d5bd;font-size:max(12px,calc(14 * var(--u)))}
-.bag{position:relative;padding:6px;width:calc(36 * var(--u) + 12px);height:calc(38 * var(--u) + 12px)}
-#badge{position:absolute;border-radius:30px;min-width:22px;padding:3px;background:var(--cream);color:var(--stage);right:-3px;bottom:1px;font:600 13px/16px Inter,Arial,sans-serif}
-.tabs{position:absolute;top:calc(128 * var(--u));width:100%;justify-content:center;gap:calc(48 * var(--u))}
-.tabs button{color:var(--muted);padding:calc(6 * var(--u)) 4px;transition:color .4s}
-.tabs i{width:1px;height:calc(20 * var(--u));background:#efe3cf73}
-.line{right:auto;bottom:-6px;transition:transform .55s var(--slide),width .55s var(--slide)}
-.track{will-change:transform;transition:transform .8s var(--slide);touch-action:pan-x pinch-zoom}
-.sec,.media,.media>*{position:absolute;inset:0;width:100%;height:100%}
-.sec{overflow:hidden;background:var(--stage)}
-.sec:nth-child(2){top:100%}.sec:nth-child(3){top:200%}
-.media>*{object-fit:cover;object-position:center;pointer-events:none}
-video,.end,.media.done .start{opacity:0}
-.playing video,.done video,.done .end{opacity:1}
-.sec:before,.sec:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 70% at 85% 15%,#2e2c2b50,transparent 70%)}
-.sec:after{z-index:2;--top:linear-gradient(#0c0b0bd9,transparent 26%);background:var(--top),linear-gradient(90deg,#0c0b0b66,transparent 45%)}
-.sec:nth-child(2):after{background:var(--top),linear-gradient(90deg,#0c0b0bf8,#0c0b0bc9 33%,transparent 57%)}
-.copy{position:absolute;z-index:3;left:6.46%;width:calc(595 * var(--u));top:calc(232 * var(--u))}
-.sec:last-child .copy{top:calc(200 * var(--u))}
-.copy>*{opacity:0;transition:opacity .35s ease-out}
-.copy>:nth-child(2){transition-delay:.05s}.copy>:nth-child(n+3){transition-delay:.09s}
-.shown .copy>*,.copy:focus-within>*{opacity:1}
-.title{font:500 calc(82 * var(--u))/1.02 var(--serif);letter-spacing:-.005em;text-wrap:balance}
-.desc,.size{font-size:max(14px,calc(20 * var(--u)));line-height:1.4;color:var(--muted);margin-top:calc(26 * var(--u))}
-.size{font-size:max(13px,calc(18 * var(--u)));margin-top:calc(22 * var(--u))}
-.price{font:500 calc(52 * var(--u))/1 var(--serif);margin-top:calc(40 * var(--u))}
-.size+.price{margin-top:calc(18 * var(--u))}
-.row{gap:calc(22 * var(--u));margin-top:calc(42 * var(--u))}
-.sec:nth-child(2) .row{margin-top:calc(80 * var(--u))}
-.step,.add{height:max(42px,calc(64 * var(--u)));border-radius:calc(12 * var(--u));font:500 calc(21 * var(--u)) var(--serif)}
-.step{width:calc(175 * var(--u));border:1px solid var(--border);padding:0 calc(14 * var(--u));justify-content:space-between}
-.step button{width:34%;height:100%;display:grid;place-items:center}
-.step svg{height:calc(18 * var(--u));stroke-width:1.8}
-.add,.primary{background:var(--cream);color:#16120f;padding:0 calc(42 * var(--u));min-width:calc(233 * var(--u));font-size:calc(23 * var(--u));transition:transform .2s,background .2s}
-:lang(ru).add{font-family:Inter,Arial,sans-serif;font-size:max(15px,calc(20 * var(--u)))}
-.add:hover,.primary:hover{background:#fff5e5}.add:active,.primary:active{transform:scale(.97)}
-.opts{border:1px solid var(--border);overflow:hidden;width:max-content;border-radius:calc(9 * var(--u));margin-top:calc(37 * var(--u));background:#100f0eb3}
-.opts button{height:max(37px,calc(54 * var(--u)));padding:0 calc(26 * var(--u));font-size:max(12px,calc(17 * var(--u)));transition:background .25s,color .25s}
-.opts button+button{border-left:1px solid var(--border)}
-.opts button:focus-visible{outline-offset:-4px}
-.opts [aria-pressed=true]{background:#785631;color:#fff8ec}
-.opts+.row{margin-top:calc(36 * var(--u))}
-.chev{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(67 * var(--u));width:max(45px,calc(60 * var(--u)));height:max(44px,calc(46 * var(--u)));padding:12px;color:#efe3cfe6}
-footer{top:auto;bottom:calc(18 * var(--u));left:4.8%;right:4.8%;gap:19px;font-size:max(11px,calc(12 * var(--u)));color:#d1c1ac}
-footer button{padding:12px 0;text-transform:uppercase}
-footer button+button{display:none}
-#position{margin-left:auto;font-variant-numeric:tabular-nums}
-#consent{position:fixed;z-index:25;right:2%;bottom:12px;padding:11px 14px;border:1px solid #efe3cf44;border-radius:12px;background:#1d1915fa;gap:18px;line-height:1.5;font-size:13px;box-shadow:0 10px 36px #0004}
-#consent>div:first-child{max-width:250px}#consent a,.links button,.links a,.note a,.plain{color:#ebc38e}
-#consent button{border:1px solid var(--border);border-radius:8px;padding:10px}#consent button+button{margin-left:7px}
-dialog{position:fixed;inset:0;margin:auto;width:min(506px,94vw);max-height:92dvh;color:inherit;border:1px solid #efe3cf42;border-radius:24px;background:#191613;box-shadow:0 15px 55px #0007;overscroll-behavior:contain}
-dialog::backdrop{background:#050402a8;backdrop-filter:blur(7px)}
-.panel{padding:clamp(20px,4vw,32px)}
-.cap{justify-content:space-between;font-size:12px;letter-spacing:.16em;color:#ead4b7}
-.cap button{width:44px;height:44px;border:1px solid #efe3cf44;border-radius:50%;padding:10px}
-.cap b{margin:0 4px;color:var(--accent)}
-#heading{margin:18px 0;font:400 clamp(28px,4vw,36px)/1.16 var(--serif);outline:0}
-#content{line-height:1.55}#content p+p{margin-top:12px}
-.links{border-top:1px solid #efe3cf33;padding-top:18px;margin-top:26px;gap:10px 15px;flex-wrap:wrap;font-size:13px}
-.links button{text-decoration:underline;text-underline-offset:4px}
-.note,.item small,.metrics small{font-size:14px;color:#ccbcac;line-height:1.55}
-.note{margin:12px 0}
-.primary,.secondary{width:100%;border-radius:12px;padding:13px 12px;min-width:0;font-size:16px}
-.secondary,.controls{border:1px solid var(--border);border-radius:12px}
-.actions,.metrics{gap:10px;margin-top:17px}
-.item,.total{justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #efe3cf38}
-.item img{width:64px;height:66px;object-fit:cover;object-position:80% center;border-radius:12px}
-.item>div:nth-child(2){margin-right:auto;font:500 19px var(--serif)}
-.item small,.metrics small{display:block;font-family:Inter,Arial,sans-serif}
-.controls button{height:40px;width:36px;font-size:22px}
-.total{font-size:19px;border:0}
-.metrics>div{background:#2d251e;border-radius:12px;flex:1;padding:15px;font-size:25px}
-.ticket{padding:14px 0;border-bottom:1px solid #efe3cf40}
-.plain{text-decoration:underline;text-underline-offset:4px}
-input{background:#100f0e;border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:7px;width:100%}
-noscript p{position:fixed;inset:25% 12%;z-index:40;padding:25px;background:#171513}
-@media(min-width:821px) and (max-aspect-ratio:1.45){.media>*{object-position:36% center}.sec:after{background:var(--top),linear-gradient(90deg,#0c0b0be6,transparent 67%)}.copy{top:32%}.sec:last-child .copy{top:28%}}
-@media(max-width:820px),(max-aspect-ratio:3/4){
-.nav{height:calc(110 * var(--m))}
-.bar{left:calc(16 * var(--m));right:calc(16 * var(--m));height:calc(62 * var(--m))}
-.logo{margin:0;font-size:calc(17 * var(--m))}.bar nav{display:none}
-.tools{gap:0;margin:0 0 0 auto}.bag{width:calc(26 * var(--m) + 12px);height:calc(28 * var(--m) + 12px);margin-right:-6px}
-.tabs{top:calc(70 * var(--m));gap:calc(15 * var(--m))}.tabs button{height:calc(34 * var(--m));font-size:calc(12 * var(--m));letter-spacing:.12em}.line{bottom:0}.tabs i{height:calc(14 * var(--m))}
-.media>*{top:auto;bottom:0;height:62%;object-position:68% center}
-.sec:nth-child(2) .media>*{object-position:60% center}
-.sec:before,.sec:after{display:none}
-.media:after{content:"";position:absolute;top:calc(38% - 1px);height:32%;width:100%;background:linear-gradient(#0c0b0b,#0c0b0bd9 25%,#0c0b0b66 60%,transparent)}
-.copy,.sec:last-child .copy{top:calc(122 * var(--m));left:calc(22 * var(--m));width:calc(100% - 44 * var(--m))}
-.title{font-size:calc(40 * var(--m))}
-.desc,.size{font-size:max(13px,calc(14 * var(--m)));margin-top:calc(12 * var(--m));text-shadow:0 1px 3px #000}
-.size{font-size:calc(13 * var(--m));margin-top:calc(8 * var(--m))}
-.price{font-size:calc(30 * var(--m));margin-top:calc(14 * var(--m))}.size+.price{margin-top:calc(8 * var(--m))}
-.row,.sec:nth-child(2) .row{margin-top:calc(16 * var(--m));gap:calc(12 * var(--m))}
-.step,.add,:lang(ru).add{height:max(44px,calc(44 * var(--m)));font-size:calc(16 * var(--m));border-radius:10px}
-.step{width:calc(118 * var(--m));padding:0 calc(6 * var(--m));background:#0c0b0bb3}.step svg{height:14px}
-.add{padding:0 calc(22 * var(--m));min-width:0}
-.opts{margin-top:calc(13 * var(--m));border-radius:8px}.opts button{height:max(36px,calc(40 * var(--m)));padding:0 calc(12 * var(--m));font-size:calc(13 * var(--m))}
-.opts+.row{margin-top:calc(14 * var(--m))}
-.chev{bottom:max(env(safe-area-inset-bottom),5px);padding:12px 9px}
-footer{bottom:max(env(safe-area-inset-bottom),6px);font-size:10px;letter-spacing:.06em;justify-content:space-between}
-footer button+button{display:block}#position{display:none}
-footer:before{content:"";position:absolute;z-index:-1;inset:-15px -8vw -35px;background:linear-gradient(transparent,#0c0b0bea 62%)}
-#consent{padding:12px;gap:10px;left:10px;right:10px;justify-content:space-between;font-size:12px;bottom:max(env(safe-area-inset-bottom),8px)}
-#consent button{padding:11px 7px}#consent button+button{margin-left:4px}
-}
-@media(min-width:600px) and (max-width:820px),(min-width:600px) and (max-aspect-ratio:3/4){.media>*{height:52%}.media:after{top:calc(48% - 1px);height:26%}}
-@media(max-width:430px){#consent{flex-wrap:wrap;gap:6px}#consent>div:first-child{max-width:none}#consent>div:last-child{width:100%}#consent button{flex:1}.item{gap:7px}.item img{width:48px;height:54px}}
-@media(max-height:720px) and (max-width:820px){.title br{display:none}.title{font-size:calc(32 * var(--m))}.size{display:inline-block;margin-right:16px}.size+.price{display:inline-block;font-size:22px}.desc{margin-top:7px}.copy,.sec:last-child .copy{top:calc(114 * var(--m))}}
-@media(max-height:540px) and (orientation:landscape){
-:root{--m:min(100dvh / 460,1px)}.bar{height:48px}.logo{font-size:17px}.tabs{top:50px}.tabs button{font-size:12px;height:30px}.tabs i{height:12px}
-.media>*{height:100%;object-position:center}.media:after{inset:0;height:100%;background:linear-gradient(90deg,#0c0b0bf5,transparent)}
-.copy,.sec:last-child .copy{top:26%;left:4%;width:65%}.title{font-size:clamp(24px,7.5vh,40px)}.title br{display:none}.price{font-size:25px;margin-top:6px}.desc{font-size:13px;margin-top:5px}.opts,.row,.opts+.row,.sec:nth-child(2) .row{margin-top:8px}.opts button{height:30px;font-size:12px;padding:0 8px}
-.step,.add,:lang(ru).add{height:36px;font-size:14px}.step{width:100px}.chev{bottom:0}footer{bottom:0}.size{display:inline-block;margin-right:12px}.size+.price{display:inline-block;font-size:18px}
-#consent{width:auto;left:auto;bottom:5px;padding:6px;font-size:11px}#consent button{padding:6px}
-}
-.tabs button,.desc,.size,footer,.chev{text-shadow:0 1px 5px #000}
-@media(min-width:821px) and (min-aspect-ratio:3/4){
-.desc{max-width:calc(463 * var(--u));color:#c7baaa}
-.sec:after{--top:linear-gradient(#0c0b0bee,#0c0b0b95 20%,transparent 38%)}
-.sec:nth-child(2):after{background:var(--top),linear-gradient(90deg,#0c0b0bf8,#0c0b0bdd 34%,transparent 61%)}
-}
-@media(max-height:540px) and (orientation:landscape){
-.desc{width:82%;max-width:45vw}.tabs{gap:12px}.tabs button{font-size:11px}
-}
-@media(max-width:820px) and (min-height:721px){.copy .desc{max-width:360px}}
-@media(min-width:600px) and (max-width:820px) and (min-height:900px){.copy,.sec:last-child .copy{top:18%}.title{font-size:62px}.desc{font-size:19px}.price{font-size:40px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}.copy>*{opacity:1}}
-</style>
+<meta name="twitter:title" content="QR Menu — ваше меню принимает заказы">
+<meta name="twitter:description" content="QR-меню с заказом за столиком для кафе и ресторанов Казахстана.">
+<meta name="twitter:image" content="https://dexsid.github.io/qr-menu/media/menu-preview.jpg">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/menu-mark.png">
+<link rel="preload" as="font" href="fonts/onest-cyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/playfairdisplay-cyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="menu.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Menu","url":"https://dexsid.github.io/qr-menu/","image":"https://dexsid.github.io/qr-menu/media/menu-preview.jpg","description":"Электронное меню с приёмом заказов и отчётами о продажах для кафе и ресторанов","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["ru","kk","en"]}</script>
+<script defer src="menu.js"></script>
 </head>
 <body>
-<header class="nav">
-<div class="bar">
-<button class="logo" data-open="info" aria-label="Seoul Street · О QR MENU">SEOUL STREET</button>
-<nav aria-label="Основная навигация"><button class="active" data-home data-en="Menu">Меню</button><button data-open="info" data-en="About QR Menu">О QR Menu</button><button data-open="owner" data-en="Owner demo">Кабинет</button></nav>
-<div class="tools"><button id="lang" aria-label="EN · Switch to English">EN</button>
-<button class="bag" data-open="cart" aria-label="Корзина" data-label="Bag"><svg viewBox="0 0 36 38"><path d="M4 12h28l-2 23H6zM12 15V9a6 6 0 0 1 12 0v6"/></svg><span hidden id="badge"></span></button></div>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol viewBox="0 0 24 24" id="ne"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="forward"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="minus"><path d="M5 12h14"/></symbol>
+<symbol viewBox="0 0 24 24" id="nav"><path d="M2 8h20M2 16h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="bag"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="tick"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="globe"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="mobile"><rect x="5" y="2" width="14" height="20" rx="3.5"/><path d="M10 18.5h4M10 5h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="printer"><path d="M6 9V3h12v6M6 18H2v-7q0-2 2-2h16q2 0 2 2v7h-4M6 14h12v8H6zM18.5 11.5h.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="sheet"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8l-6-6Zm0 0v6h6M8 12h8M8 16h8M11 12v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></symbol>
+<symbol viewBox="0 0 24 24" id="rotate"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+</defs></svg>
+<a href="#main" class="skip">К содержанию</a>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="./" aria-label="QR Menu, главная"><img src="mark.svg" alt="" width="40" height="40">QR Menu</a>
+<nav id="navigation" aria-label="Навигация"><a href="#how">Как работает</a><a href="#tools">Возможности</a><a href="#faq">Вопросы</a><a href="demo.html" class="compact-link">Открыть демо <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></nav>
+<a href="#contact" class="btn ink head-contact">Обсудить запуск <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Меню сайта"><svg class="ic" aria-hidden="true"><use href="#nav"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="intro">
+<picture class="scene"><source media="(max-width: 740px)" srcset="media/brunch-mini.webp"><img src="media/brunch.webp" width="1254" height="1254" alt="" fetchpriority="high"></picture>
+<div class="wrap hero-inner">
+<div class="pitch">
+<h1 id="intro">Ваше меню<br>принимает<br><em>заказы</em><svg class="rays" viewBox="0 0 77 77" aria-hidden="true"><path d="M9 38Q13 19 21 6M26 48Q45 29 61 24M36 64Q51 61 70 66"/></svg></h1>
+<p>Гость сканирует QR-код, выбирает блюда и&nbsp;видит сумму. Заказ с&nbsp;номером стола сразу приходит в&nbsp;кабинет ресторана.</p>
+<div class="actions"><a href="demo.html" class="btn hot">Открыть демо <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a><a href="#how" class="secondary">Как это работает <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
 </div>
-<div class="tabs" role="group" aria-label="Блюда">
-<button class="on" aria-pressed="true">Bibimbap</button><i></i><button aria-pressed="false">Dumplings</button><i></i><button aria-pressed="false">Chicken</button><span class="line"></span>
+<div class="stage">
+<div class="device" aria-label="Интерактивный пример меню кафе Saffron" role="group">
+<div class="screen">
+<div class="status" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 72 16"><path d="M1 10h3v5H1zM6 7h3v8H6zM11 4h3v11h-3zM16 1h3v14h-3zM23 5q10-9 20 0l-2.5 2.5q-7.5-6-15 0ZM27 9q6-5 12 0l-2.5 2.5q-3.5-3-7 0ZM31 13q2-2 4 0l-2 2Z"/><rect x="47" y="2" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="4" width="18" height="8" rx="2"/><path d="M70 6h2v4h-2z"/></svg></div>
+<div class="resto"><img src="media/saffron.svg" width="40" height="40" alt=""><div><b>Saffron</b><small>Завтраки весь день</small></div><span>Стол 7</span></div>
+<div class="foodhead"><b>Меню</b><span>RU</span></div>
+<div class="dishes"><div class="product" data-index="0" data-price="2890" data-qty="1">
+    <div class="dish"><img src="media/dish-0.jpg" alt="Авокадо-тост" width="410" height="410">
+    <div class="counter"><button data-add="-1" aria-label="Убавить, Авокадо-тост" ><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span >1</span><button data-add="1" aria-label="Добавить, Авокадо-тост"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
+    <b>Авокадо-тост</b><small>2 890 ₸</small>
+    </div><div class="product" data-index="1" data-price="2690" data-qty="0">
+    <div class="dish"><img src="media/dish-1.jpg" alt="Шакшука" width="410" height="410">
+    <div class="counter"><button data-add="-1" aria-label="Убавить, Шакшука" hidden><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span hidden>0</span><button data-add="1" aria-label="Добавить, Шакшука"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
+    <b>Шакшука</b><small>2 690 ₸</small>
+    </div><div class="product" data-index="2" data-price="2190" data-qty="0">
+    <div class="dish"><img src="media/dish-2.jpg" alt="Сырники" width="410" height="410">
+    <div class="counter"><button data-add="-1" aria-label="Убавить, Сырники" hidden><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span hidden>0</span><button data-add="1" aria-label="Добавить, Сырники"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
+    <b>Сырники</b><small>2 190 ₸</small>
+    </div><div class="product" data-index="3" data-price="1190" data-qty="1">
+    <div class="dish"><img src="media/dish-7.jpg" alt="Капучино" width="410" height="410">
+    <div class="counter"><button data-add="-1" aria-label="Убавить, Капучино" ><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span >1</span><button data-add="1" aria-label="Добавить, Капучино"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
+    <b>Капучино</b><small>1 190 ₸</small>
+    </div></div>
+<a class="phone-bag" href="#how"><svg class="ic" aria-hidden="true"><use href="#bag"/></svg><span>Мой заказ</span><strong data-sum>4 080 ₸</strong><svg class="ic" aria-hidden="true"><use href="#forward"/></svg></a>
+</div></div>
+<a class="scan" href="demo.html" aria-label="Сканируйте QR-код или откройте демо-меню Seoul Street"><img width="180" height="180" src="media/seoul-qr.png" alt="QR-код демо-меню"><span>Сканируйте</span></a>
+</div></div></section>
+<ul class="wrap benefits" aria-label="Особенности QR Menu">
+<li><svg class="ic" aria-hidden="true"><use href="#mobile"/></svg>Без установки приложения</li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>Меню на трёх языках</li><li><svg class="ic" aria-hidden="true"><use href="#sheet"/></svg>Загрузка из Excel</li><li><svg class="ic" aria-hidden="true"><use href="#printer"/></svg>QR-код для печати</li>
+</ul>
+<section id="how" class="how pad">
+<div class="wrap split">
+<div class="guide">
+<h2>От столика<br>до <em>выручки</em></h2>
+<p class="lead">Пройдите путь одного заказа. Для примера мы выбрали завтрак за столиком № 7.</p>
+<ol id="steps">
+<li data-step="0" aria-current="step"><div><strong>Гость собирает заказ</strong><p>Видит блюда, количество и сумму до отправки.</p></div></li>
+<li data-step="1"><div><strong>Администратор видит заказ</strong><p>Сверяет позиции и отмечает оплату после расчёта.</p></div></li>
+<li data-step="2"><div><strong>Владелец видит продажи</strong><p>Оплаченный заказ попадает в выручку и средний чек.</p></div></li>
+</ol>
 </div>
-</header>
-<main class="track" aria-label="Seoul Street">
-<section class="sec" data-reveal="2.0" aria-label="The Stone Bowl" >
-<div class="media">
-<img class="start" width="1920" height="1086" src="media/bowl-start.webp" alt="" fetchpriority="high">
-<video muted playsinline preload="auto" aria-hidden="true" crossorigin data-src="media/bowl.mp4"></video>
-<img class="end" width="1920" height="1086" src="media/bowl.webp" srcset="media/bowl-sm.webp 1120w, media/bowl.webp 1920w" sizes="(max-width: 600px) 100vw, 100vw" alt="Stone pot bibimbap" lang="en" fetchpriority="high">
-</div>
-<div class="copy">
-<h1 class="title" lang="en">The Stone <br>Bowl</h1>
-<p class="desc" data-en="Sizzling rice. Bulgogi beef. Gochujang.">Рис на раскалённом камне, говядина пулькоги и паста кочудян.</p>
-
-<p class="price">$19</p>
-
-<div class="row"><div class="step"><button data-step="-1" aria-label="Убавить" data-label="Less"><svg viewBox="0 0 18 18"><path d="M3 9h12"/></svg></button><output aria-label="Количество">1</output><button data-step="1" aria-label="Добавить" data-label="More"><svg viewBox="0 0 18 18"><path d="M3 9h12M9 3v12"/></svg></button></div><button class="add" data-en="Add to order">В корзину</button></div>
-</div>
-<button class="chev" aria-label="Следующее блюдо" data-label="Next dish"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
-</section><section class="sec" data-reveal="2.2" aria-label="The Steamer" inert>
-<div class="media">
-<img class="start" width="1920" height="1086" src="media/mandu-start.webp" alt="" fetchpriority="low">
-<video muted playsinline preload="none" aria-hidden="true" crossorigin data-src="media/mandu.mp4"></video>
-<img class="end" width="1920" height="1086" src="media/mandu.webp" srcset="media/mandu-sm.webp 1120w, media/mandu.webp 1920w" sizes="(max-width: 600px) 100vw, 100vw" alt="Steamed dumplings" lang="en" fetchpriority="low">
-</div>
-<div class="copy">
-<h2 class="title" lang="en">The <br>Steamer</h2>
-<p class="desc" data-en="Pork and chive. Chili soy. Twelve pieces.">Манду со свининой и зелёным луком. Острый соевый соус. 12 штук.</p>
-
-<p class="price">$15</p>
-
-<div class="row"><button class="add" data-en="Add to order">В корзину</button></div>
-</div>
-<button class="chev" aria-label="Следующее блюдо" data-label="Next dish"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
-</section><section class="sec" data-reveal="1.9" aria-label="The Crunch Bucket" inert>
-<div class="media">
-<img class="start" width="1920" height="1086" src="media/chicken-start.webp" alt="" fetchpriority="low">
-<video muted playsinline preload="none" aria-hidden="true" crossorigin data-src="media/chicken.mp4"></video>
-<img class="end" width="1920" height="1086" src="media/chicken.webp" srcset="media/chicken-sm.webp 1120w, media/chicken.webp 1920w" sizes="(max-width: 600px) 100vw, 100vw" alt="Korean fried chicken" lang="en" fetchpriority="low">
-</div>
-<div class="copy">
-<h2 class="title" lang="en">The Crunch <br>Bucket</h2>
-<p class="desc" data-en="Double fried. Sticky glaze. Sesame.">Курица двойной обжарки в глазури с кунжутом.</p>
-<p class="size" data-en="8 pieces">8 штук</p>
-<p class="price">$22</p>
-<div class="opts" role="group" aria-label="Соус"><button aria-pressed="true">Soy garlic</button><button aria-pressed="false">Yangnyeom</button><button aria-pressed="false">Honey butter</button></div>
-<div class="row"><button class="add" data-en="Add to order">В корзину</button></div>
-</div>
-<button class="chev" aria-label="К первому блюду" data-label="Back to top"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
+<div class="demo-board">
+<div class="receipt" id="receipt" aria-label="Пример оформления заказа" role="group"><div id="flow"></div></div>
+<p class="disclaimer">Демо в вашем браузере. Заказ и деньги никуда не отправятся.</p>
+</div></div>
 </section>
+<section id="tools" class="tools pad">
+<div class="wrap split">
+<div class="pitch-tools"><h2>Новое меню.<br>Тот же <em>QR-код.</em></h2>
+<p class="lead">Закончились сырники? Уберите их из меню со своего телефона. Изменилась цена? Поправьте её в кабинете. Таблички на столах останутся прежними.</p>
+<p class="hint">Попробуйте переключить наличие в примере. Вы сразу увидите, что изменится у гостя.</p>
+<a class="secondary jump" href="#top">К меню гостя <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+<div class="workbench">
+<div class="restaurant"><img src="media/saffron.svg" width="46" height="46" alt=""><div><b>Saffron</b><span>Кабинет заведения · Демо</span></div></div>
+<div class="manage"><h3>Блюда</h3><span>В меню</span></div>
+<div id="inventory"></div>
+<p id="note" role="status">Сейчас в меню гостя все 4 позиции.</p>
+</div></div>
+</section>
+<section id="faq" class="faq pad"><div class="wrap split">
+<div><h2>Частые<br><em>вопросы</em></h2></div>
+<div class="qa">
+<details><summary>Как начать, если у нас уже есть меню? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Готовый список блюд можно загрузить из Excel или перенести вручную. Проверьте цены и фотографии, откройте гостевую ссылку, а затем распечатайте таблички с QR-кодом из кабинета.</p></details>
+<details><summary>Что понадобится гостю? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Смартфон с камерой и доступ к сети заведения или к интернету, в зависимости от настройки. Меню открывается в браузере. Скачивать приложение, регистрироваться или вводить номер телефона не нужно.</p></details>
+<details><summary>Можно ли открыть меню на казахском? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Да. В рабочем кабинете можно включить казахский, русский и английский. Заведение добавляет свои переводы названий блюд, состава и описаний вручную или через импорт.</p></details>
+<details><summary>Как проходит оплата? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Гость рассчитывается в заведении привычным способом. Администратор подтверждает оплату в кабинете. Только тогда сумма попадает в отчёт. Ошибочный неоплаченный заказ можно удалить.</p></details>
+<details><summary>Что видно в отчётах? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Выручку по дням, число оплаченных заказов, средний чек и популярные блюда. Смотрите показатели за 7, 14 или 30 дней.</p></details>
+<details><summary>Сколько стоит подключение? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Стоимость обсуждаем до запуска. Напишите, сколько у вас заведений и в каком виде хранится меню. Так мы сможем оценить перенос блюд и настройку. <a href="#contact">Обсудить подключение</a></p></details>
+</div></div></section>
+<section class="contact pad" id="contact">
+<div class="wrap split">
+<div><h2>Покажем на<br><em>вашем меню?</em></h2><p class="lead">Напишите Аслану, как называется ваше заведение и в каком вы городе. Обсудим, как перенести блюда, показать заказы сотрудникам и запустить QR Menu в вашем зале.</p></div>
+<div class="letter">
+<h3>Обсудить подключение</h3>
+<p>Выберите, где открыть письмо с готовыми вопросами. Перед отправкой его можно отредактировать.</p>
+<div class="actions"><a class="btn hot" id="inbox" href="mailto:deid69died@gmail.com?subject=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20QR%20Menu&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D1%81%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20QR%20Menu%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8.%0A%0A%D0%97%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20%0A%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%E2%80%94%20%0A%D0%9C%D0%B5%D0%BD%D1%8E%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%E2%80%94%20%0A%0A%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%BD%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%3F"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>Написать на почту</a><a class="secondary" id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=deid69died%40gmail.com&amp;su=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20QR%20Menu&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D1%81%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20QR%20Menu%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8.%0A%0A%D0%97%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20%0A%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%E2%80%94%20%0A%D0%9C%D0%B5%D0%BD%D1%8E%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%E2%80%94%20%0A%0A%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%BD%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%3F" target="_blank" rel="noopener noreferrer">Gmail <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+<div class="address"><a href="mailto:deid69died@gmail.com">deid69died@gmail.com</a><button id="copy" aria-label="Скопировать адрес электронной почты" title="Скопировать адрес"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg></button></div>
+<p id="copied" role="status"></p>
+</div>
+</div></section>
 </main>
-<footer><button data-open="info">QR MENU <span>↗</span></button><button data-open="owner" data-en="Owner demo">Демо кабинета</button><span id="position">01 / 03</span></footer>
-<aside id="consent" hidden aria-label="Cookies">
-<div><span data-en="Allow local statistics for this demo?">Разрешить локальную статистику демо?</span> <a href="privacy.html#cookies" data-en="Cookies policy">О cookies</a></div>
-<div><button data-allow="no" data-en="Decline">Отказаться</button><button data-allow="yes" data-en="Allow">Разрешить</button></div>
-</aside>
-<dialog aria-labelledby="heading">
-<div class="panel"><div class="cap"><span>QR MENU <b>·</b> SEOUL STREET</span><button aria-label="Закрыть" data-label="Close" data-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<h2 id="heading" tabindex="-1"></h2><div id="content"></div>
-<div class="links"><a href="privacy.html" data-en="Privacy">Конфиденциальность</a><a href="terms.html" data-en="Terms">Условия</a><a href="delete.html" data-en="Delete data">Удалить данные</a><button data-open="cookies">Cookies</button></div></div>
-</dialog>
-<div class="sr" aria-live="polite" id="live"></div>
-<noscript><p>Для интерактивного меню включите JavaScript. <a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия</a></p></noscript>
-<script>'use strict';
-const $ = sel => document.querySelector(sel);
-const $$ = sel => [...document.querySelectorAll(sel)];
-const sections = $$('.sec'), tabs = $$('.tabs button'), modal = $('dialog');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const quiet = () => reduced.matches || navigator.connection?.saveData;
-let index = 0, busy = false, last = -2000, queued = 0, firstTimer;
-function line() {
-  const tab = tabs[index], marker = $('.line');
-  marker.style.width = tab.offsetWidth + 'px';
-  marker.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
-}
-function finish(s) {
-  const video = s.querySelector('video');
-  s.classList.add('shown');
-  s.querySelector('.media').classList.remove('playing');
-  s.querySelector('.media').classList.add('done');
-  video.pause();
-}
-function loadClip(s){
-  const video = s.querySelector('video');
-  if (!video.src && !quiet()) {
-    video.preload = 'auto';
-    video.src = video.dataset.src;
-  }
-  return video;
-}
-function build(i) {
-  const s = sections[i];
-  if (!s || s.dataset.built) return;
-  s.dataset.built = '1';
-  if (quiet()) return finish(s);
-  const v = loadClip(s), media=s.querySelector('.media');
-  const fail = () => finish(s);
-  const deadline = setTimeout(fail,9000);
-  const complete = () => {clearTimeout(deadline); finish(s)};
-  v.onended = v.onerror = complete;
-  function tick(){
-    if (media.classList.contains('done')) return;
-    if (v.currentTime >= Number(s.dataset.reveal)) s.classList.add('shown');
-    else requestAnimationFrame(tick);
-  }
-  v.onplaying=()=>{
-    if (media.classList.contains('done')) return v.pause();
-    media.classList.add('playing');
-    requestAnimationFrame(tick);
-  };
-  try { v.currentTime=0; v.play().catch(complete) } catch { complete() }
-}
-function goTo(i) {
-  if (busy || modal.open || !Number.isInteger(i)) return;
-  i = Math.max(0,Math.min(2,i));
-  if (i===index) return;
-  clearTimeout(firstTimer); clearTimeout(queued);
-  busy = true;
-  const prev = sections[index];
-  if(prev.dataset.built) finish(prev);
-  if(prev.contains(document.activeElement)) tabs[i].focus({preventScroll:true});
-  index=i;
-  sections.forEach((s,n)=>{ s.inert=n!==i; tabs[n].classList.toggle('on',n===i); tabs[n].setAttribute('aria-pressed',n===i) });
-  line();
-  $('#position').textContent='0'+(i+1)+' / 03';
-  $('.track').style.transform='translateY(-'+(i*100)+'%)';
-  $('#live').textContent=tabs[i].textContent;
-  count('dishes');
-  if (!sections[i].dataset.built) loadClip(sections[i]);
-  const land=()=>{busy=false;build(i)};
-  if (reduced.matches) land(); else setTimeout(land,800);
-}
-function step(dir){
-  if (modal.open || index+dir<0 || index+dir>2) return;
-  const wait=1100-(performance.now()-last);
-  clearTimeout(queued);
-  if (!reduced.matches && (wait>0 || busy)) {
-    queued=setTimeout(()=>step(dir),Math.max(busy?50:1,wait+1));
-    return;
-  }
-  last=performance.now(); goTo(index+dir);
-}
-let deltas=[], armed=true, previous=-999;
-window.addEventListener('wheel', e=>{
-  if(modal.open || e.ctrlKey) return;
-  e.preventDefault();
-  const now=performance.now();
-  const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*[1,33,innerHeight][e.deltaMode];
-  const a=Math.abs(d);
-  if(!a) return;
-  if(now-previous>180){deltas=[];armed=true}
-  previous=now;
-  const history=deltas.slice(-4), avg=history.reduce((sum,x)=>sum+x,0)/(history.length||1);
-  if(a<.97*deltas.at(-1)) armed=true;
-  if((armed && (!history.length || a>1.35*avg+2)) || (history.length>=2 && a>=.98*avg && a>=8 && now-last>=1100)){
-    armed=false;step(Math.sign(d));
-  }
-  deltas.push(a);if(deltas.length>8)deltas.shift();
-},{passive:false});
-let touch;
-window.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
-window.addEventListener('touchmove',e=>{
-  if(!touch || modal.open || e.touches.length!==1) return;
-  const y=touch.clientY-e.touches[0].clientY,x=touch.clientX-e.touches[0].clientX;
-  if(Math.abs(y)>40 && Math.abs(y)>Math.abs(x)){touch=null;step(Math.sign(y))}
-},{passive:true});
-window.addEventListener('keydown',e=>{
-  if(modal.open || e.altKey || e.metaKey || e.ctrlKey) return;
-  if(e.key===' ' && e.target.closest('a,button,input')) return;
-  if(['PageDown','ArrowDown',' ','PageUp','ArrowUp'].includes(e.key)){
-    e.preventDefault();step(['PageUp','ArrowUp'].includes(e.key)?-1:1);
-  }
-  if(tabs.includes(e.target) && ['ArrowLeft','ArrowRight'].includes(e.key)){
-    e.preventDefault();goTo(index+(e.key==='ArrowLeft'?-1:1));tabs[index].focus();
-  }
-});
-tabs.forEach((el,i)=>el.onclick=()=>goTo(i));
-$$('.chev').forEach((el,i)=>el.onclick=()=>goTo((i+1)%3));
-$('[data-home]').onclick=()=>goTo(0);
-window.__menu={goTo,step,build,get idx(){return index}};
-addEventListener('resize',line);
-document.fonts.ready.then(line);
-reduced.addEventListener('change',()=>{if(quiet())finish(sections[index])});
-line();
-function start(){
-  const first=sections[0];
-  if(quiet()) return build(0);
-  const video=loadClip(first);
-  const begin=()=>{clearTimeout(firstTimer);if(index===0)build(0)};
-  firstTimer=setTimeout(begin,4000);
-  video.addEventListener('canplaythrough',begin,{once:true});
-  video.addEventListener('error',begin,{once:true});
-  if(video.readyState===4) begin();
-}
-
-const consentKey='qr-menu:ss:v1:allow', statsKey='qr-menu:ss:v1:stats';
-function storage(key,val) {
-  try {
-    if(val===undefined) return localStorage.getItem(key);
-    if(val===null) localStorage.removeItem(key);
-    else localStorage.setItem(key,val);
-  } catch { return null }
-}
-let choice=storage(consentKey);
-const stats={visits:0,dishes:0,adds:0,orders:0,errors:0};
-function readStats(){
-  try{
-    const data=JSON.parse(storage(statsKey));
-    for(const key in stats) if(Number.isSafeInteger(data?.[key]) && data[key]>=0) stats[key]=data[key];
-  }catch{}
-}
-function count(key){
-  if(choice!=='yes')return;
-  readStats();stats[key]++;storage(statsKey,JSON.stringify(stats));
-}
-function allow(value){
-  choice=value;storage(consentKey,value);
-  $('#consent').hidden=true;
-  if(value==='yes') count('visits');
-  else {storage(statsKey,null);for(const key in stats)stats[key]=0}
-  if(modal.open) modal.close();
-}
-addEventListener('storage',e=>{
-  if(e.key===consentKey || !e.key){
-    choice=storage(consentKey);
-    $('#consent').hidden=!!choice;
-    if(!choice) location.reload();
-  }
-});
-addEventListener('error',()=>count('errors'));
-addEventListener('unhandledrejection',()=>count('errors'));
-$('#consent').hidden=!!choice;
-count('visits');
-let en=false, qty=1, sauce=0, serial=0;
-const options=['Soy garlic','Yangnyeom','Honey butter'];
-const products=[
-  {name:'The Stone Bowl',price:19,photo:'bowl'},
-  {name:'The Steamer',price:15,photo:'mandu'},
-  {name:'The Crunch Bucket',price:22,photo:'chicken'}
-];
-const cart=new Map(), orders=[];
-const tr=(ru,eng)=>en?eng:ru;
-const sum=lines=>lines.reduce((a,b)=>a+b.price*b.qty,0);
-const note=()=>`<p class="note">${tr('Демо в этой вкладке. Заказ не уйдёт в ресторан, деньги не спишутся.','This demo runs in this tab. No order is sent to a restaurant and no payment is taken.')}</p>`;
-function badge(){
-  const n=[...cart.values()].reduce((a,b)=>a+b.qty,0);
-  $('#badge').hidden=!n;
-  $('#badge').textContent=n;
-  $('.bag').setAttribute('aria-label',tr('Корзина','Bag')+(n?' · '+n:''));
-}
-for(const b of $$('#lang, [data-en], [data-label]')){
-  if(b.dataset.en) b.dataset.ru=b.textContent;
-  if(b.dataset.label) b.dataset.ruLabel=b.getAttribute('aria-label');
-}
-$('#lang').onclick=()=>{
-  en=!en;
-  document.documentElement.lang=en?'en':'ru';
-  $('#lang').textContent=en?'RU':'EN';
-  $('#lang').setAttribute('aria-label',tr('EN · Switch to English','RU · Переключить на русский'));
-  $$('[data-en]').forEach(b=>b.textContent=en?b.dataset.en:b.dataset.ru);
-  $$('[data-label]').forEach(b=>b.setAttribute('aria-label',en?b.dataset.label:b.dataset.ruLabel));
-  badge();line();
-};
-function portion(n){qty=Math.max(1,Math.min(n,9));$('.step output').textContent=qty}
-$$('[data-step]').forEach(b=>b.onclick=()=>portion(qty+Number(b.dataset.step)));
-$$('.opts button').forEach((b,i)=>b.onclick=()=>{
-  sauce=i;
-  $$('.opts button').forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
-});
-$$('.add').forEach((b,i)=>b.onclick=()=>{
-  const key=i+'-'+(i===2?sauce:0);
-  const item={...products[i],key,option:i===2?options[sauce]:'',qty:Math.min(99,(cart.get(key)?.qty||0)+(i===0?qty:1))};
-  cart.set(key,item);portion(1);badge();count('adds');show('cart');
-});
-function panel(title,markup,keep){
-  $('#heading').textContent=title;
-  $('#content').innerHTML=markup;
-  if(!modal.open) modal.showModal();
-  if(!keep){modal.scrollTop=0;$('#heading').focus({preventScroll:true})}
-}
-const button=(label,view,kind='primary')=>`<button class="${kind}" data-open="${view}">${label}</button>`;
-const back=()=>`<button class="secondary" data-close>${tr('К меню','Menu')}</button>`;
-const status=o=>o.paid?tr('Оплачен','Paid'):o.deleted?tr('Удалён','Deleted'):tr('Ждёт оплаты','Awaiting payment');
-const summary=o=>`<p class="note">${o.lines.map(x=>x.qty+' × '+x.name+(x.option?' · '+x.option:'')).join('<br>')}</p>`;
-function row(o){
-  return `<div class="ticket"><b>№${o.id} · ${tr('Стол','Table')} ${o.table} · $${o.total}</b><div>${status(o)}</div>${summary(o)}
-  ${o.paid?'':`<div class="actions">${button(tr('Удалить','Delete'),'delete:'+o.id,'secondary')}${button(tr('Оплачен','Paid'),'pay:'+o.id)}</div>`}</div>`;
-}
-function show(view,keep=false){
-  clearTimeout(queued);
-  const [mode,id]=view.split(':'), order=orders.find(o=>o.id===Number(id));
-  const owner=button(tr('Открыть кабинет','Owner demo'),'owner');
-  const items=[...cart.values()];
-  if(mode==='info') return panel('QR MENU',`
-    <p>${tr('Seoul Street — вымышленная корейская кухня. На её примере можно проверить электронное меню с обеих сторон стойки.','Seoul Street is a fictional Korean kitchen. Try its digital menu on both sides of the counter.')}</p>
-    <p>${tr('Добавьте блюда в корзину, укажите номер стола и отправьте заказ. В кабинете отметьте оплату и посмотрите, как меняется выручка.','Add dishes to the bag, enter a table number and submit a demo order. Open the owner view and confirm payment to update sales.')}</p>
-    ${note()}<div class="actions">${back()}${owner}</div><p class="note"><a href="mailto:deid69died@gmail.com">${tr('Связаться с владельцем','Contact the owner')}</a></p>`);
-  if(mode==='cookies') return panel('Cookies',`<p>${tr('Сохранять счётчики действий в этом браузере? Выбор можно изменить в любой момент. При отказе счётчики удаляются.','Save local counters in this browser? You can change this choice anytime. Declining clears the counters.')}</p>
-    <p class="note">${choice==='yes'?tr('Разрешено','Allowed'):tr('Выключено','Off')}</p>
-    <div class="actions"><button class="secondary" data-allow="no">${tr('Отказаться','Decline')}</button><button class="secondary" data-allow="yes">${tr('Разрешить','Allow')}</button></div>`);
-  if(mode==='owner'){
-    const active=orders.filter(o=>!o.deleted), paid=active.filter(o=>o.paid);
-    const local=choice==='yes'?`<p class="note">${tr('В этом браузере','In this browser')} · ${tr('визиты','visits')} ${stats.visits} · ${tr('добавления','adds')} ${stats.adds} · ${tr('заказы','orders')} ${stats.orders} · ${tr('ошибки','errors')} ${stats.errors}</p>`:'';
-    return panel(tr('Кабинет · демо','Owner demo'),`<div class="metrics"><div><small>${tr('Выручка','Sales')}</small>$${paid.reduce((a,b)=>a+b.total,0)}</div><div><small>${tr('Оплачено','Paid orders')}</small>${paid.length}</div></div>
-    ${active.length?active.map(row).join(''):`<p class="note">${tr('Здесь появятся заказы из корзины. Отправьте первый заказ, чтобы проверить оплату.','Send a demo order from the bag to try confirming payment.')}</p>`}
-    ${note()}${local}<div class="actions">${back()}${button(tr('Корзина','Bag'),'cart')}</div>`);
-  }
-  if((mode==='pay'||mode==='delete') && order && !order.paid && !order.deleted){
-    const pay=mode==='pay';
-    return panel(pay?tr('Подтвердить оплату?','Confirm payment?'):tr('Удалить заказ?','Delete order?'),`
-    <p>№${order.id} · $${order.total}</p>${summary(order)}<p>${pay?tr('Сумма войдёт в выручку демо.','The amount will appear in demo sales.'):tr('Заказ исчезнет из кабинета и не попадёт в выручку.','The order will be removed without affecting sales.')}</p>
-    <div class="actions">${button(tr('Назад','Back'),'owner','secondary')}<button class="primary" data-confirm="${view}">${tr('Подтвердить','Confirm')}</button></div>`);
-  }
-  if(mode==='receipt' && order) return panel(tr('Заказ №','Order #')+order.id,`<p>${status(order)} · $${order.total}</p>${summary(order)}${note()}<div class="actions">${back()}${owner}</div>`);
-  const lastOrder=orders[0];
-  const receipt=lastOrder?`<p class="note"><button class="plain" data-open="receipt:${lastOrder.id}">№${lastOrder.id} · ${status(lastOrder)}</button></p>`:'';
-  panel(tr('Корзина','Bag'),receipt+(items.length?`
-    ${items.map(x=>`<div class="item"><img width="64" height="66" src="media/${x.photo}.webp" alt=""><div>${x.name}<small>${x.option} $${x.price*x.qty}</small></div>
-    <div class="controls"><button data-key="${x.key}" data-delta="-1" aria-label="${tr('Убавить','Less')} ${x.name}">−</button>${x.qty}<button data-key="${x.key}" data-delta="1" aria-label="${tr('Добавить','More')} ${x.name}">+</button></div></div>`).join('')}
-    <div class="total">${tr('Итого','Total')}<b>$${sum(items)}</b></div>
-    <form id="table"><label>${tr('Номер стола от 1 до 99','Table number from 1 to 99')}<input name="table" required type="number" min="1" max="99" step="1" inputmode="numeric" value="${table}"></label>
-    ${note()}<button class="primary">${tr('Отправить демо-заказ','Send demo order')}</button></form>
-    <div class="actions">${back()}</div>`:`<p>${tr('Корзина пуста. Выберите блюдо в меню.','Your bag is empty. Choose a dish from the menu.')}</p><div class="actions">${back()}${owner}</div>`),keep);
-}
-let table=1;
-modal.addEventListener('submit',e=>{
-  e.preventDefault();
-  const n=Number(e.target.elements.table.value);
-  if(!Number.isInteger(n)||n<1||n>99||!cart.size) return;
-  const lines=[...cart.values()];
-  orders.unshift({id:++serial,lines,table:n,total:sum(lines)});
-  cart.clear();badge();count('orders');show('receipt:'+serial);
-});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');
-  if(!b) return;
-  const data=b.dataset;
-  if(data.allow) return allow(data.allow);
-  if(data.close!==undefined) return modal.close();
-  if(data.open) return show(data.open);
-  if(data.confirm){
-    const [action,id]=data.confirm.split(':'),order=orders.find(o=>o.id===Number(id));
-    if(order && !order.paid && !order.deleted) order[action==='pay'?'paid':'deleted']=true;
-    return show('owner');
-  }
-  if(data.key){
-    const item=cart.get(data.key);
-    if(!item)return;
-    const value=Number($('#table input')?.value);
-    if(Number.isInteger(value) && value>0 && value<100)table=value;
-    item.qty=Math.min(99,item.qty+Number(data.delta));
-    if(!item.qty)cart.delete(data.key);
-    badge();show('cart',true);
-    const focus=$$('[data-delta]').find(x=>x.dataset.key===data.key&&x.dataset.delta===data.delta)||$('#heading');
-    focus.focus({preventScroll:true});
-  }
-});
-modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-window.addEventListener('pageshow',e=>{if(e.persisted && storage(consentKey)!==choice)location.reload()});
-start();
-document.documentElement.dataset.ready='true';
-</script>
+<footer><div class="wrap">
+<div class="bottom"><a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">QR Menu</a><a class="seoul" href="demo.html">Демо <span lang="en">Seoul Street</span> <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+<div class="legal"><span>© QR Menu · Aslan Sadriev</span><a href="privacy.html">Конфиденциальность</a><a href="terms.html">Условия</a><a href="delete.html">Удалить данные</a><button id="cookies">Cookies</button></div>
+</div></footer>
+<aside id="consent" aria-label="Настройки cookies" hidden>
+<div><p>Разрешить локальную статистику в этом браузере?</p><a href="privacy.html#cookies">О cookies</a></div>
+<div><button data-allow="no">Отказаться</button><button data-allow="yes">Разрешить</button></div></aside>
+<div class="sr" id="announce" role="status"></div>
 </body></html>

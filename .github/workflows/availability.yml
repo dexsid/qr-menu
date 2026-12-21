@@ -37,12 +37,12 @@ jobs:
           }
 
           check '' 200
-          if ! grep -Fq 'SEOUL STREET' "$body"; then
+          if ! grep -Fq 'id="intro"' "$body" || ! grep -Fq 'QR Menu' "$body"; then
             echo '::error::Landing page marker SEOUL STREET is missing'
             exit 1
           fi
-          for path in privacy.html terms.html delete.html maintenance.html \
-                      favicon.svg robots.txt sitemap.xml media/social.jpg; do
+          for path in demo.html menu.css menu.js privacy.html terms.html delete.html maintenance.html \
+                      mark.svg robots.txt sitemap.xml media/menu-preview.jpg media/social.jpg; do
             check "$path" 200
           done
           check "missing-page-$GITHUB_RUN_ID.html" 404
