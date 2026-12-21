@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /qr-menu/
+Sitemap: https://dexsid.github.io/qr-menu/sitemap.xml

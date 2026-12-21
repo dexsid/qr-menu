@@ -1,0 +1,65 @@
+name: Public site availability
+
+'on':
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      SITE: https://dexsid.github.io/qr-menu/
+    steps:
+      - name: Check HTTPS, landing page, public files and 404
+        shell: bash
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/availability-response"
+          check() {
+            local path="$1" expected="$2" status
+            # Require direct responses. Do not follow redirects or disable TLS verification.
+            status=$(curl -q --proto '=https' --silent --show-error \
+              --connect-timeout 8 --max-time 20 --retry 2 --retry-max-time 40 \
+              --output "$body" --write-out '%{http_code}' "$SITE$path")
+            printf '%s %s\n' "$status" "$SITE$path"
+            if [[ "$status" != "$expected" ]]; then
+              echo "::error::Expected HTTP $expected at $SITE$path, got $status"
+              exit 1
+            fi
+            if [[ "$status" == 200 && ! -s "$body" ]]; then
+              echo "::error::Empty response at $SITE$path"
+              exit 1
+            fi
+          }
+
+          check '' 200
+          if ! grep -Fq 'SEOUL STREET' "$body"; then
+            echo '::error::Landing page marker SEOUL STREET is missing'
+            exit 1
+          fi
+          for path in privacy.html terms.html delete.html maintenance.html \
+                      favicon.svg robots.txt sitemap.xml media/social.jpg; do
+            check "$path" 200
+          done
+          check "missing-page-$GITHUB_RUN_ID.html" 404
+
+      - name: Check JavaScript startup in headless Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! timeout 60s google-chrome --headless --no-first-run \
+              --disable-extensions --disable-background-networking \
+              --user-data-dir="$RUNNER_TEMP/availability-profile" \
+              --virtual-time-budget=5000 --dump-dom "$SITE" \
+              > "$RUNNER_TEMP/rendered.html" 2> "$RUNNER_TEMP/browser.log"; then
+            echo '::error::Chrome failed to render the landing page'
+            exit 1
+          fi
+          if ! grep -Eq '<html[^>]*[[:space:]]data-ready="true"' "$RUNNER_TEMP/rendered.html"; then
+            echo '::error::JavaScript did not mark the landing page as ready'
+            exit 1
+          fi
