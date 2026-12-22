@@ -41,26 +41,31 @@ jobs:
             echo '::error::QR Menu landing page heading or brand is missing'
             exit 1
           fi
-          for path in demo.html menu.css menu.js privacy.html terms.html delete.html maintenance.html \
-                      mark.svg robots.txt sitemap.xml media/menu-evening.jpg media/social.jpg \
-                      media/seoul-qr.png media/navy.webp media/navy-mini.webp media/rose.webp media/rose-mini.webp; do
+          for path in app/ app/flow.css app/flow.js app/sign.html app/sign.css app/sign.js app/qrcodegen.js \
+                      menu.css clear.js how.html guest.html admin.html analytics.html menu.html setup.html \
+                      contact.html import.html menu-example.xlsx styles.html signs.html faq.html terms.html \
+                      delete.html maintenance.html mark.svg robots.txt sitemap.xml media/table-menu.jpg \
+                      media/placard-1.webp media/placard-2.webp media/placard-3.webp media/navy.webp \
+                      media/navy-mini.webp media/rose-mini.webp media/brunch-mini.webp; do
             check "$path" 200
           done
           check "missing-page-$GITHUB_RUN_ID.html" 404
 
-      - name: Check JavaScript startup in headless Chrome
+      - name: Check the guest menu and restaurant workspace in Chrome
         shell: bash
         run: |
           set -euo pipefail
           if ! timeout 60s google-chrome --headless --no-first-run \
               --disable-extensions --disable-background-networking \
               --user-data-dir="$RUNNER_TEMP/availability-profile" \
-              --virtual-time-budget=5000 --dump-dom "$SITE" \
+              --virtual-time-budget=5000 --dump-dom "${SITE}app/" \
               > "$RUNNER_TEMP/rendered.html" 2> "$RUNNER_TEMP/browser.log"; then
-            echo '::error::Chrome failed to render the landing page'
+            echo '::error::Chrome failed to render the order walkthrough'
             exit 1
           fi
-          if ! grep -Eq '<html[^>]*[[:space:]]data-ready="true"' "$RUNNER_TEMP/rendered.html"; then
-            echo '::error::JavaScript did not mark the landing page as ready'
-            exit 1
-          fi
+          for marker in 'data-act="plus"' 'class="stats"'; do
+            if ! grep -Fq "$marker" "$RUNNER_TEMP/rendered.html"; then
+              echo "::error::Missing order component $marker"
+              exit 1
+            fi
+          done

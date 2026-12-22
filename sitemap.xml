@@ -1,8 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dexsid.github.io/qr-menu/</loc></url>
-  <url><loc>https://dexsid.github.io/qr-menu/demo.html</loc></url>
-  <url><loc>https://dexsid.github.io/qr-menu/privacy.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/how.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/guest.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/admin.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/analytics.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/menu.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/import.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/styles.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/signs.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/setup.html</loc></url>
   <url><loc>https://dexsid.github.io/qr-menu/terms.html</loc></url>
-  <url><loc>https://dexsid.github.io/qr-menu/delete.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/faq.html</loc></url>
+  <url><loc>https://dexsid.github.io/qr-menu/contact.html</loc></url>
 </urlset>

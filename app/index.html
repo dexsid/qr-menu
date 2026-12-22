@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1529">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Заказ за столиком по шагам — QR Menu</title>
+<meta name="description" content="Меню гостя и кабинет ресторана на одном экране. Посмотрите, как заказ со стола № 7 попадает в отчёт о продажах.">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="flow.css">
+<script defer src="flow.js"></script>
+</head>
+<body id="editor">
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="back"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="minus"><path d="M5 12h14"/></symbol>
+<symbol viewBox="0 0 24 24" id="bag"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol viewBox="0 0 24 24" id="again"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="pencil"><path d="M14.5 5.5 18.5 9.5M4 20l4.5-1L21 6.5a2.83 2.83 0 0 0-4-4L4.5 15 4 20Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="dismiss"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="receipt"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 4h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="safe"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></symbol>
+</defs></svg>
+<a href="#guide" class="skip">Перейти к заказу</a>
+<header id="styles">
+  <nav class="wrap" aria-label="Навигация">
+    <a class="brand" href="../index.html" aria-label="QR Menu, на главную"><img src="../mark.svg" width="30" height="30" alt="">QR Menu</a>
+    <div class="safety"><svg aria-hidden="true"><use href="#safe"/></svg>Учебный заказ. Деньги не списываются.</div>
+    <a href="sign.html">Макет таблички</a>
+    <button data-act="reset" aria-label="Начать заново" title="Начать заново"><svg aria-hidden="true"><use href="#again"/></svg><span>Начать заново</span></button>
+  </nav>
+</header>
+<main class="wrap" data-view="guest">
+  <noscript>Чтобы увидеть, как работает заказ, включите JavaScript и обновите страницу.</noscript>
+  <div class="guide" id="guide">
+    <div aria-live="polite" aria-atomic="true">
+      <span id="step" class="mobile"></span>
+      <h1 tabindex="-1">Соберите заказ</h1>
+      <p id="instruction">Нажмите «+» на фото блюда в меню гостя.</p>
+    </div>
+    <ol id="progress" aria-label="Этапы заказа"><li>Меню</li><li>Корзина</li><li>Оплата</li><li>Продажи</li></ol>
+  </div>
+  <div class="switcher" role="group" aria-label="Чей экран показать">
+    <button data-act="guest" aria-pressed="true">Телефон гостя</button>
+    <button data-act="staff" aria-pressed="false">Кабинет</button>
+  </div>
+  <div class="workspace">
+    <section class="phone" aria-label="Телефон гостя" data-skin="milk">
+      <div class="restaurant">
+        <img src="../media/saffron.svg" width="38" height="38" alt="">
+        <div><b>Saffron</b><small id="table">Стол 7</small></div>
+        <label class="locale"><select id="loc" aria-label="Язык меню"><option value="ru">RU</option><option value="kk">ҚАЗ</option><option value="en">EN</option></select><svg aria-hidden="true"><use href="#next"/></svg></label>
+      </div>
+      <div id="meal"></div>
+    </section>
+    <section class="office" aria-label="Кабинет заведения">
+      <div class="mast"><h2>Кабинет заведения</h2><span>Saffron</span></div>
+      <div class="tabs" role="group" aria-label="Разделы кабинета">
+        <button data-tab="inbox" aria-pressed="true">Заказы<span id="waiting" hidden>1</span></button>
+        <button data-tab="editor" aria-pressed="false">Меню</button>
+        <button data-tab="sales" aria-pressed="false">Продажи</button>
+      </div>
+      <div id="desk"></div>
+    </section>
+  </div>
+
+  <div id="notice" role="status" class="sr"></div>
+</main>
+<dialog aria-labelledby="modal-title">
+  <button class="close" data-act="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#dismiss"/></svg></button>
+  <div id="question"></div>
+</dialog>
+</body>
+</html>

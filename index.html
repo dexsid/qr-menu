@@ -1,214 +1,94 @@
 <!doctype html>
-<html lang="ru" data-palette="night">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a1529">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; connect-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>QR Menu — меню с заказом за столиком для кафе и ресторанов</title>
-<meta name="description" content="Гость сканирует QR-код и отправляет заказ с телефона. Администратор видит состав, стол и сумму. Попробуйте QR Menu для ресторанов и кафе Казахстана.">
+<meta name="theme-color" content="#0a1529">
+<title>QR-меню с приёмом заказов для кафе и ресторанов Казахстана · QR Menu</title>
+<meta name="description" content="Гости заказывают за столиком по QR-коду. Администратор проверяет заказ, владелец видит оплаченные продажи. Меню на трёх языках, Excel и таблички.">
 <link rel="canonical" href="https://dexsid.github.io/qr-menu/">
+<meta property="og:title" content="QR-меню с приёмом заказов для кафе и ресторанов Казахстана · QR Menu">
+<meta property="og:description" content="Гости заказывают за столиком по QR-коду. Администратор проверяет заказ, владелец видит оплаченные продажи. Меню на трёх языках, Excel и таблички.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="QR Menu — ваше меню принимает заказы">
-<meta property="og:description" content="Попробуйте QR-меню глазами гостя и владельца ресторана. От выбора блюда до отчёта о продажах.">
+<meta property="og:site_name" content="QR Menu">
+<meta property="og:locale" content="ru_KZ">
 <meta property="og:url" content="https://dexsid.github.io/qr-menu/">
-<meta property="og:image" content="https://dexsid.github.io/qr-menu/media/menu-evening.jpg">
-<meta property="og:image:alt" content="Интерактивное QR-меню на телефоне рядом с тарелкой лосося">
+<meta property="og:image" content="https://dexsid.github.io/qr-menu/media/table-menu.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Меню кафе Saffron на экране телефона за столиком">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QR Menu — ваше меню принимает заказы">
-<meta name="twitter:description" content="QR-меню с заказом за столиком для кафе и ресторанов Казахстана.">
-<meta name="twitter:image" content="https://dexsid.github.io/qr-menu/media/menu-evening.jpg">
+<meta name="twitter:image" content="https://dexsid.github.io/qr-menu/media/table-menu.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/menu-mark.png">
 <link rel="preload" as="font" href="fonts/onest-cyrillic.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/playfairdisplay-cyrillic.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="menu.css?v=motion2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Menu","url":"https://dexsid.github.io/qr-menu/","image":"https://dexsid.github.io/qr-menu/media/menu-evening.jpg","description":"Электронное меню с приёмом заказов и отчётами о продажах для кафе и ресторанов","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["ru","kk","en"]}</script>
-<script defer src="menu.js?v=motion1"></script>
+<link rel="stylesheet" href="menu.css?v=guide1">
 </head>
-<body>
-<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol viewBox="0 0 24 24" id="ne"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-<symbol viewBox="0 0 24 24" id="forward"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
-<symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
-<symbol viewBox="0 0 24 24" id="minus"><path d="M5 12h14"/></symbol>
-<symbol viewBox="0 0 24 24" id="nav"><path d="M2 8h20M2 16h20"/></symbol>
-<symbol viewBox="0 0 24 24" id="bag"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V6a4 4 0 1 1 8 0v4"/></symbol>
-<symbol viewBox="0 0 24 24" id="tick"><path d="m4 12 5 5 11-11"/></symbol>
-<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
-<symbol viewBox="0 0 24 24" id="globe"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z"/></symbol>
-<symbol viewBox="0 0 24 24" id="mobile"><rect x="5" y="2" width="14" height="20" rx="3.5"/><path d="M10 18.5h4M10 5h4"/></symbol>
-<symbol viewBox="0 0 24 24" id="printer"><path d="M6 9V3h12v6M6 18H2v-7q0-2 2-2h16q2 0 2 2v7h-4M6 14h12v8H6zM18.5 11.5h.1"/></symbol>
-<symbol viewBox="0 0 24 24" id="sheet"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8l-6-6Zm0 0v6h6M8 12h8M8 16h8M11 12v4"/></symbol>
-<symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-<symbol viewBox="0 0 24 24" id="copy-icon"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></symbol>
-<symbol viewBox="0 0 24 24" id="rotate"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
-<symbol viewBox="0 0 24 24" id="pencil"><path d="M14.5 5.5 18.5 9.5M4 20l4.5-1L21 6.5a2.83 2.83 0 0 0-4-4L4.5 15 4 20Z"/></symbol>
-<symbol viewBox="0 0 24 24" id="dismiss"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-<symbol viewBox="0 0 24 24" id="angle"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol viewBox="0 0 24 24" id="scan"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M3 12h18"/></symbol>
-</defs></svg>
-<a href="#main" class="skip">К содержанию</a>
-<header id="top"><div class="wrap bar">
-<a class="brand" href="./" aria-label="QR Menu, главная"><img src="mark.svg" alt="" width="40" height="40">QR Menu</a>
-<nav id="navigation" aria-label="Навигация"><a href="#how">Как работает</a><a href="#tools">Возможности</a><a href="#stand-preview">Таблички</a><a href="#faq">Вопросы</a><a href="demo.html" class="compact-link">Открыть демо <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></nav>
-<a href="#contact" class="btn ink head-contact">Обсудить запуск <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
-<button class="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Меню сайта"><svg class="ic" aria-hidden="true"><use href="#nav"/></svg></button>
-</div></header>
-<main id="main">
-<section class="hero" aria-labelledby="intro">
-<div class="scene" aria-hidden="true">
-<picture data-frame="night" class="visible"><source media="(max-width:760px)" srcset="media/navy-mini.webp"><img src="media/navy.webp" width="1254" height="1254" alt="" fetchpriority="high"></picture>
-<picture data-frame="milk"><source media="(max-width:760px)" data-src="media/brunch-mini.webp"><img data-src="media/brunch.webp" width="1254" height="1254" alt=""></picture>
-<picture data-frame="cherry"><source media="(max-width:760px)" data-src="media/rose-mini.webp"><img data-src="media/rose.webp" width="1254" height="1254" alt=""></picture>
-</div>
-<div class="wrap hero-inner">
-<div class="pitch">
-<h1 id="intro"><span>Ваше меню</span> <span>принимает</span> <em>заказы<svg class="signature" viewBox="0 0 370 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20C120 3 232-3 364 15" pathLength="1"/></svg></em></h1>
-<p>Гость сканирует QR-код, выбирает блюда и&nbsp;видит сумму. В&nbsp;кабинет ресторана приходят заказ, номер стола и&nbsp;пожелания гостя.</p>
-<div class="actions"><a href="demo.html" class="btn hot">Открыть демо <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a><a href="#how" class="secondary">Как это работает <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
-<div class="palettes" role="group" aria-label="Оформление примера меню">
-<span>Оформление</span>
-<button type="button" data-skin="night" aria-pressed="true"><i></i>Вечер</button>
-<button type="button" data-skin="milk" aria-pressed="false"><i></i>Утро</button>
-<button type="button" data-skin="cherry" aria-pressed="false"><i></i>Вишня</button>
-</div></div>
-<div class="stage">
-<div class="device" aria-label="Интерактивный пример меню кафе Saffron" role="group">
-<div class="screen">
-<div class="status" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 72 16"><path d="M1 10h3v5H1zM6 7h3v8H6zM11 4h3v11h-3zM16 1h3v14h-3zM23 5q10-9 20 0l-2.5 2.5q-7.5-6-15 0ZM27 9q6-5 12 0l-2.5 2.5q-3.5-3-7 0ZM31 13q2-2 4 0l-2 2Z"/><rect x="47" y="2" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="4" width="18" height="8" rx="2"/><path d="M70 6h2v4h-2z"/></svg></div>
-<div class="resto"><img src="media/saffron.svg" width="40" height="40" alt=""><div><b>Saffron</b><small>Завтраки весь день</small></div><span>Стол 7</span></div>
-<div class="foodhead"><b>Меню</b><label class="lang-pick"><select id="loc" aria-label="Язык примера меню"><option value="ru">RU</option><option value="kk">ҚАЗ</option><option value="en">EN</option></select><svg class="ic" aria-hidden="true"><use href="#angle"/></svg></label></div>
-<div class="dishes"><div class="product" data-index="0" data-price="2890" data-qty="1">
-    <div class="dish"><button class="explore" aria-haspopup="dialog"><img src="media/dish-0.jpg" alt="Авокадо-тост" width="410" height="410"></button>
-    <div class="counter"><button data-add="-1" aria-label="Убавить, Авокадо-тост" ><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span >1</span><button data-add="1" aria-label="Добавить, Авокадо-тост"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
-    <b>Авокадо-тост</b><small>2 890 ₸</small>
-    </div><div class="product" data-index="1" data-price="2690" data-qty="0">
-    <div class="dish"><button class="explore" aria-haspopup="dialog"><img src="media/dish-1.jpg" alt="Шакшука" width="410" height="410"></button>
-    <div class="counter"><button data-add="-1" aria-label="Убавить, Шакшука" hidden><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span hidden>0</span><button data-add="1" aria-label="Добавить, Шакшука"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
-    <b>Шакшука</b><small>2 690 ₸</small>
-    </div><div class="product" data-index="2" data-price="2190" data-qty="0">
-    <div class="dish"><button class="explore" aria-haspopup="dialog"><img src="media/dish-2.jpg" alt="Сырники" width="410" height="410"></button>
-    <div class="counter"><button data-add="-1" aria-label="Убавить, Сырники" hidden><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span hidden>0</span><button data-add="1" aria-label="Добавить, Сырники"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
-    <b>Сырники</b><small>2 190 ₸</small>
-    </div><div class="product" data-index="3" data-price="1190" data-qty="1">
-    <div class="dish"><button class="explore" aria-haspopup="dialog"><img src="media/dish-7.jpg" alt="Капучино" width="410" height="410"></button>
-    <div class="counter"><button data-add="-1" aria-label="Убавить, Капучино" ><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><span >1</span><button data-add="1" aria-label="Добавить, Капучино"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div></div>
-    <b>Капучино</b><small>1 190 ₸</small>
-    </div></div>
-<a class="phone-bag" href="#how"><svg class="ic" aria-hidden="true"><use href="#bag"/></svg><span>Мой заказ</span><strong data-sum>4 080 ₸</strong><svg class="ic" aria-hidden="true"><use href="#forward"/></svg></a>
-</div></div>
-<a class="scan" href="demo.html" aria-label="Сканируйте QR-код или откройте демо-меню Seoul Street"><img width="180" height="180" src="media/seoul-qr.png" alt="QR-код демо-меню"><span>Сканируйте</span></a>
-</div></div></section>
-<ul class="wrap benefits" aria-label="Особенности QR Menu">
-<li><svg class="ic" aria-hidden="true"><use href="#mobile"/></svg>Без установки приложения</li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>Меню на трёх языках</li><li><svg class="ic" aria-hidden="true"><use href="#sheet"/></svg>Загрузка из Excel</li><li><svg class="ic" aria-hidden="true"><use href="#printer"/></svg>Таблички для печати</li>
-</ul>
-<section id="how" class="how pad">
-<div class="wrap split">
-<div class="guide">
-<h2>От столика<br>до <em>выручки</em></h2>
-<p class="lead">Попробуйте обе роли. Отправьте заказ со стола № 7, затем отметьте оплату в&nbsp;кабинете. Посмотрите, как изменится выручка.</p>
-<ol id="steps">
-<li data-step="0" aria-current="step"><div><strong>Гость собирает заказ</strong><p>Видит блюда, количество и сумму до отправки.</p></div></li>
-<li data-step="1"><div><strong>Администратор видит заказ</strong><p>Сверяет позиции и отмечает оплату после расчёта.</p></div></li>
-<li data-step="2"><div><strong>Владелец видит продажи</strong><p>Оплаченный заказ попадает в выручку и средний чек.</p></div></li>
-</ol>
-</div>
-<div class="demo-board">
-<div class="receipt" id="receipt" aria-label="Пример оформления заказа" role="group"><div id="flow"></div></div>
-<p class="disclaimer">Это демо. Ресторан не получит заказ, деньги не спишутся.</p>
-</div></div>
-</section>
-<section id="tools" class="tools pad">
-<div class="wrap split">
-<div class="pitch-tools"><h2>Новое меню.<br>Тот же <em>QR-код.</em></h2>
-<p class="lead">Сырники закончились? Отправьте их в&nbsp;стоп-лист со своего телефона. Когда кухня приготовит новую партию, верните блюдо одним нажатием.</p>
-<p class="hint">Попробуйте изменить цену или выключить блюдо. Затем проверьте меню глазами гостя.</p>
-<a class="secondary jump" href="#top">К меню гостя <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
-<div class="workbench">
-<div class="restaurant"><img src="media/saffron.svg" width="46" height="46" alt=""><div><b>Saffron</b><span>Кабинет заведения · Демо</span></div></div>
-<div class="manage"><h3>Блюда</h3><span>В меню</span></div>
-<div id="inventory"></div>
-<p id="note" role="status">В меню гостя все 4 позиции.</p>
-</div></div>
-</section>
-<section class="stand-section pad" id="stand-preview" aria-labelledby="stand-title">
-  <div class="stand-grid wrap split">
-    <div class="stand-intro">
-      <h2 id="stand-title">Ваше название<br>на <em>табличке</em></h2>
-      <p class="stand-lead">Введите название и выберите цвет. Скачайте образец для печати и&nbsp;отсканируйте его камерой. Код ведёт в&nbsp;демо-меню <a href="demo.html" lang="en">Seoul&nbsp;Street</a>.</p>
-    </div>
-    <div class="stand-scene">
-      <a class="stand-sheet" href="demo.html">
-        <span class="stand-sr">Открыть демо-меню Seoul Street. На табличке «<span id="stand-current">Seoul Street</span>».</span>
-        <img id="stand-qr" src="media/seoul-qr.png" alt="" width="740" height="740">
-        <canvas id="stand-card" width="1200" height="1800" aria-hidden="true" hidden></canvas>
-      </a>
-    </div>
-    <div class="stand-editor" hidden>
-      <label for="stand-name">Название заведения</label>
-      <div class="stand-field">
-        <input id="stand-name" type="text" maxlength="26" autocomplete="off" spellcheck="false" placeholder="Seoul Street" aria-describedby="stand-limit">
-        <span class="stand-sr" id="stand-limit">До 26 символов</span>
-        <span id="stand-count" aria-hidden="true">0 / 26</span>
-      </div>
-      <fieldset class="stand-themes">
-        <legend>Цвет таблички</legend>
-        <div class="stand-options">
-          <label><input type="radio" name="stand-theme" value="night" autocomplete="off" checked><span class="stand-swatch" aria-hidden="true"></span>Вечер</label>
-          <label><input type="radio" name="stand-theme" value="milk" autocomplete="off"><span class="stand-swatch" aria-hidden="true"></span>Утро</label>
-          <label><input type="radio" name="stand-theme" value="cherry" autocomplete="off"><span class="stand-swatch" aria-hidden="true"></span>Вишня</label>
-        </div>
-      </fieldset>
-      <button class="stand-save" id="stand-download" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
-        Скачать табличку в PNG
-      </button>
-      <p class="stand-message" role="status"></p>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="faq pad"><div class="wrap split">
-<div><h2>Частые<br><em>вопросы</em></h2></div>
-<div class="qa">
-<details><summary>Как попробовать сервис до подключения? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>На главной добавьте блюда в корзину на экране телефона и нажмите «Мой заказ». Чтобы посмотреть меню целиком, откройте <a href="demo.html">Seoul Street</a>. В демо можно проверить обе стороны заказа в одной вкладке.</p></details>
-<details><summary>Как начать, если у нас уже есть меню? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Готовый список блюд можно загрузить из Excel или перенести вручную. Проверьте цены и фотографии, откройте гостевую ссылку, а затем распечатайте таблички с QR-кодом из кабинета.</p></details>
-<details><summary>Что понадобится гостю? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Смартфон с камерой и доступ к сети заведения или к интернету, в зависимости от настройки. Меню открывается в браузере. Скачивать приложение, регистрироваться или вводить номер телефона не нужно.</p></details>
-<details><summary>Можно ли открыть меню на казахском? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Да. В рабочем кабинете можно включить казахский, русский и английский. Заведение добавляет свои переводы названий блюд, состава и описаний вручную или через импорт.</p></details>
-<details><summary>Что делать, если блюдо закончилось? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Выключите его в кабинете. Гости перестанут видеть эту позицию. Если заказ ещё не отправлен и цена изменилась, гость увидит новую сумму и сможет проверить корзину. <a href="#tools">Попробовать стоп-лист</a></p></details>
-<details><summary>Как проходит оплата? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Гость рассчитывается в заведении привычным способом. Администратор подтверждает оплату в кабинете. Только тогда сумма попадает в отчёт. Ошибочный неоплаченный заказ можно удалить.</p></details>
-<details><summary>Что видно в отчётах? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Выручку по дням, число оплаченных заказов, средний чек и популярные блюда. Смотрите показатели за 7, 14 или 30 дней.</p></details>
-<details><summary>Сколько стоит подключение? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary><p>Стоимость обсуждаем до запуска. Напишите, сколько у вас заведений и в каком виде хранится меню. Так мы сможем оценить перенос блюд и настройку. <a href="#contact">Обсудить подключение</a></p></details>
-</div></div></section>
-<section class="contact pad" id="contact">
-<div class="wrap split">
-<div><h2>Покажем на<br><em>вашем меню?</em></h2><p class="lead">Расскажите Аслану о вашем заведении. Обсудим, как перенести блюда и цены, настроить кабинет и&nbsp;принять первый заказ в вашем зале.</p></div>
-<div class="letter">
-<h3>Обсудить подключение</h3>
-<p>В черновике письма укажите город, количество заведений и где сейчас хранится ваше меню.</p>
-<div class="actions"><a class="btn hot" id="inbox" href="mailto:deid69died@gmail.com?subject=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20QR%20Menu&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D1%81%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20QR%20Menu%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8.%0A%0A%D0%97%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20%0A%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%E2%80%94%20%0A%D0%9C%D0%B5%D0%BD%D1%8E%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%E2%80%94%20%0A%0A%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%BD%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%3F"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>Написать на почту</a><a class="secondary" id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=deid69died%40gmail.com&amp;su=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20QR%20Menu&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D1%81%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20QR%20Menu%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8.%0A%0A%D0%97%D0%B0%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20%0A%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%E2%80%94%20%0A%D0%9C%D0%B5%D0%BD%D1%8E%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%E2%80%94%20%0A%0A%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%BD%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%3F" target="_blank" rel="noopener noreferrer">Gmail <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
-<div class="address"><a href="mailto:deid69died@gmail.com">deid69died@gmail.com</a><button type="button" id="copy" aria-label="Скопировать адрес электронной почты" title="Скопировать адрес"><svg class="ic" aria-hidden="true"><use href="#copy-icon"/></svg></button></div>
-<p id="copied" role="status"></p>
-</div>
+<body class="home"><a class="skip" href="#content">К содержанию</a>
+<header class="mast" id="top"><div class="wrap bar"><a class="logo" aria-label="QR Menu, главная" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="currentColor" width="36" height="36" aria-hidden="true">
+<path fill-rule="evenodd" d="M7 1h8q6 0 6 6v14H7q-6 0-6-6V7q0-6 6-6Zm2 6q-2 0-2 2v4q0 2 2 2h6V9q0-2-2-2ZM29 1h8q6 0 6 6v8q0 6-6 6H23V7q0-6 6-6Zm2 6q-2 0-2 2v6h6q2 0 2-2V9q0-2-2-2ZM7 23h14v14q0 6-6 6H7q-6 0-6-6v-8q0-6 6-6Zm2 6q-2 0-2 2v4q0 2 2 2h4q2 0 2-2v-6Z"/>
+<path d="M23 23h7v7h-7zm13 0h7v7h-7zm-6 7h6v6h-6zm-7 6h7v7h-7zm13 0h7v7h-7z"/></svg>QR Menu</a>
+<nav aria-label="Основные разделы"><a href="how.html">Как это работает</a>
+<a href="styles.html">Оформление</a>
+<a href="menu.html">Управление меню</a>
+<a href="signs.html">Таблички</a>
+<a href="faq.html">Вопросы</a></nav>
+<a class="mobile-map" href="#sections">Разделы<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+<a class="pill milk" href="contact.html">Обсудить запуск<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main id="content">
+<section class="cover"><div class="wrap hero">
+<div class="pitch"><h1 id="intro">Ваше меню<br>принимает<br><em>заказы<svg viewBox="0 0 370 26" aria-hidden="true"><path d="M4 22Q172 -6 361 10"/></svg></em></h1>
+<p>Гость сканирует QR-код и выбирает блюда на телефоне. Администратор сразу видит заказ, номер стола и пожелания гостя.</p>
+<div class="actions"><a class="pill" href="app/">Посмотреть заказ по шагам<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#styles" class="palette"><span aria-hidden="true"><i></i><i></i><i></i></span>Выбрать стиль<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></div>
+<div class="scene"><picture><source media="(max-width: 780px)" srcset="media/navy-mini.webp"><img class="photo" src="media/navy.webp" fetchpriority="high" alt="" width="1254" height="1254"></picture>
+<div class="device" role="img" aria-label="Меню Saffron на телефоне. Фотографии завтраков, названия блюд и цены в тенге.">
+<div class="screen" aria-hidden="true"><div class="time">9:41<i></i><svg viewBox="0 0 52 12" width="52" height="12" fill="currentColor"><path d="M0 7h3v4H0zm4-2h3v6H4zm4-2h3v8H8zm4-2h3v10h-3zM18 4q7-7 14 0l-1.5 1.5q-5.5-5.5-11 0zM21 7q4-4 8 0l-1.5 1.5q-2.5-2.5-5 0zM23.5 10q1.5-2 3 0L25 12zM36 2h14v8H36zm15 2h1v4h-1z"/></svg></div>
+<div class="venue"><img src="media/saffron.svg" width="42" height="42" alt=""><div>Saffron<small>Завтраки весь день</small></div></div>
+<div class="dish-head"><b>Меню</b><span>RU  ·  ҚАЗ  ·  EN</span></div>
+<div class="dishes"><div><img width="410" height="410" src="media/dish-0.jpg" alt=""/><b>Авокадо-тост</b><span>2 890 ₸</span></div><div><img width="410" height="410" src="media/dish-1.jpg" alt=""/><b>Шакшука</b><span>2 690 ₸</span></div><div><img width="410" height="410" src="media/dish-2.jpg" alt=""/><b>Сырники</b><span>2 190 ₸</span></div><div><img width="410" height="410" src="media/dish-7.jpg" alt=""/><b>Капучино</b><span>1 190 ₸</span></div></div>
+<div class="table-no">Saffron <span>Стол 7</span></div><i class="notch"></i></div></div><div class="hero-label"><img src="media/placard-1.webp" width="800" height="1200" alt="Табличка Saffron с QR-кодом на столе"></div></div>
 </div></section>
-</main>
-<footer><div class="wrap">
-<div class="bottom"><a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">QR Menu</a><a class="seoul" href="demo.html">Демо <span lang="en">Seoul Street</span> <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
-<div class="legal"><span>© QR Menu · Aslan Sadriev</span><a href="privacy.html">Конфиденциальность</a><a href="terms.html">Условия</a><a href="delete.html">Удалить данные</a><button id="cookies">Cookies</button></div>
-</div></footer>
-<aside id="consent" aria-label="Настройки cookies" hidden>
-<div><p>Разрешить локальную статистику в этом браузере?</p><a href="privacy.html#cookies">О cookies</a></div>
-<div><button data-allow="no">Отказаться</button><button data-allow="yes">Разрешить</button></div></aside>
-<dialog id="dishinfo" aria-labelledby="dish-title">
-<button class="close" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#dismiss"/></svg></button>
-<img id="dish-picture" alt="" width="410" height="410">
-<div class="detail"><div class="ticket-head"><h3 id="dish-title"></h3><span id="dish-size"></span></div>
-<p id="dish-detail"></p><div class="detail-footer"><div class="controls">
-<button data-choice="-1" aria-label="Убавить"><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><output id="portion"></output><button data-choice="1" aria-label="Добавить"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></div>
-<button class="btn hot" id="apply-dish"></button></div></div></dialog>
-<div class="sr" id="announce" role="status"></div>
-</body></html>
+<section class="wrap gap" id="styles"><div class="section-intro"><h2>Меню в стиле<br><em>вашего заведения</em></h2><div><p>Утренней кофейне подойдут светлые тона, а ресторану с вечерней подачей — глубокий синий. Цвет, логотип и фотографии можно менять.</p>
+<a class="line" href="app/index.html#styles">Сравнить стили на экране гостя<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div class="looks">
+<figure class="look evening"><div><img src="media/navy-mini.webp" alt="Лосось со спаржей на синей тарелке" loading="lazy" width="816" height="816"><span>Saffron<small>Ужин у окна</small></span></div><figcaption>Вечер</figcaption></figure>
+<figure class="look morning"><div><img src="media/brunch-mini.webp" alt="Завтрак в утреннем свете" loading="lazy" width="820" height="820"><span>Бидай<small>Кофе и завтраки</small></span></div><figcaption>Утро</figcaption></figure>
+<figure class="look cherry"><div><img src="media/rose-mini.webp" alt="Чизкейк с ягодами на розовой тарелке" loading="lazy" width="816" height="816"><span>Вишня<small>Кондитерская</small></span></div><figcaption>Вишня</figcaption></figure>
+</div></section>
+<section class="warm gap" id="how"><div class="wrap split"><div class="rail"><h2>От столика<br>до <em>выручки</em></h2><p>Проследим за одним завтраком в кафе Saffron. Вот что происходит с заказом по обе стороны стойки.</p>
+<div class="slip"><div class="receipt"><div class="bill-head"><b>Saffron</b><span>Стол 7</span></div><p>Заказ № 27</p><dl>
+<div><dt>Авокадо-тост</dt><dd>2 890 ₸</dd></div>
+<div><dt>Капучино</dt><dd>1 190 ₸</dd></div></dl>
+<p class="note">Кофе принести с завтраком</p><div class="total"><b>К расчёту</b><b>4 080 ₸</b></div><small>Заказ гостя · 10:24</small></div></div></div><div><ol class="journey">
+<li><h3>Гость собирает заказ</h3><p>За столом № 7 гость открывает меню по QR-коду. Выбирает авокадо-тост и капучино, просит принести их вместе и отправляет заказ.</p><a class="line" href="guest.html">Что видит гость<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
+<li><h3>Администратор сверяет позиции</h3><p>В кабинете уже видны стол, блюда и просьба гостя. Администратор проверяет сумму и отмечает оплату, когда гость рассчитался в заведении.</p><a class="line" href="admin.html">Как принять заказ<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
+<li><h3>Владелец видит продажи</h3><p>После отметки об оплате в выручку за день попадают 4 080 ₸. В отчёте становится на один чек больше, и средний чек пересчитывается.</p><a class="line" href="analytics.html">Как считается выручка<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
+</ol><a class="pill" href="app/">Открыть меню и кабинет<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
+<section class="wrap gap split" id="tools"><div><h2>Что нужно<br>для <em>работы в зале</em></h2><p>В начале смены сотрудник проверяет цены и наличие блюд в кабинете. На столах остаются те же таблички. Гости открывают уже обновлённое меню.</p></div>
+<div class="rows"><a href="guest.html"><div><h3>Меню открывается в браузере</h3><p>Гостю нужен только телефон с камерой и доступ к сети. Устанавливать приложение и создавать аккаунт не придётся.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="guest.html#languages"><div><h3>Три языка в одном меню</h3><p>Русский, казахский и английский. Заведение выбирает языки и заполняет переводы блюд.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="import.html"><div><h3>Готовый список блюд из Excel</h3><p>Загрузите категории, названия и цены из таблицы. Перед сохранением можно проверить изменения.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="menu.html"><div><h3>Новые цены и стоп-лист</h3><p>Закончились сырники? Сотрудник скроет их у гостей и вернёт в меню, когда кухня снова будет готова.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
+<section id="stand-preview" class="blue gap"><div class="wrap split sign-block"><div><h2>Таблички <em>по вашему дизайну</em></h2><p>Оставьте на табличке логотип, номер стола и короткое приглашение открыть меню. Можно собрать макет в своих цветах или передать дизайнеру готовый QR-код.</p><a class="pill" href="signs.html">Варианты табличек<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="paper-set"><img class="card2" src="media/placard-2.webp" alt="Кремовая табличка «Бидай»" width="800" height="1200" loading="lazy"><img class="card3" src="media/placard-3.webp" alt="Розовая табличка «Вишня»" width="800" height="1200" loading="lazy"><img class="card1" src="media/placard-1.webp" alt="Синяя табличка Saffron" width="800" height="1200" loading="lazy"></div></div></section>
+<section class="wrap gap split" id="faq"><div><h2>Перед <em>запуском</em></h2><p>Что понадобится, сколько стоит подключение и как проверить всё до открытия зала.</p><a class="line" href="faq.html">Все вопросы и ответы<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="rows"><a href="how.html"><div><h3>Как увидеть заказ до подключения?</h3><p>В отдельном окне можно собрать корзину и увидеть тот же заказ в кабинете. Деньги не списываются.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="setup.html"><div><h3>Как подключить заведение?</h3><p>Сначала согласуем меню, оборудование и стоимость. Затем проверим один заказ на ваших устройствах.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="admin.html#payment"><div><h3>Где гость платит?</h3><p>Гость рассчитывается с заведением привычным способом. Сотрудник фиксирует оплату в кабинете.</p></div><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
+<div id="contact"><section class="end"><div class="wrap"><div><h2>С чего начать <em>вашему кафе?</em></h2>
+<p>Подойдёт даже список блюд с ценами. Обсудим оформление, подготовим меню и проверим первый заказ за столиком.</p></div><div><a class="pill" href="contact.html">Обсудить запуск<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="line" href="setup.html">Как проходит подключение<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section></div>
+</main><footer id="sections"><div class="wrap">
+<nav class="map" aria-label="Карта разделов"><div><a class="logo" aria-label="QR Menu, главная" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="currentColor" width="36" height="36" aria-hidden="true">
+<path fill-rule="evenodd" d="M7 1h8q6 0 6 6v14H7q-6 0-6-6V7q0-6 6-6Zm2 6q-2 0-2 2v4q0 2 2 2h6V9q0-2-2-2ZM29 1h8q6 0 6 6v8q0 6-6 6H23V7q0-6 6-6Zm2 6q-2 0-2 2v6h6q2 0 2-2V9q0-2-2-2ZM7 23h14v14q0 6-6 6H7q-6 0-6-6v-8q0-6 6-6Zm2 6q-2 0-2 2v4q0 2 2 2h4q2 0 2-2v-6Z"/>
+<path d="M23 23h7v7h-7zm13 0h7v7h-7zm-6 7h6v6h-6zm-7 6h7v7h-7zm13 0h7v7h-7z"/></svg>QR Menu</a><p>QR-меню для кафе и ресторанов Казахстана</p><a class="line" href="#top">Наверх<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+<div><h2>Заказ в ресторане</h2><a href="how.html">Как это работает</a>
+<a href="guest.html">Меню гостя</a>
+<a href="admin.html">Кабинет администратора</a>
+<a href="analytics.html">Продажи и средний чек</a>
+<a href="app/">Заказ по шагам</a></div>
+<div><h2>Ваше меню</h2><a href="styles.html">Стили оформления</a>
+<a href="menu.html">Цены и стоп-лист</a>
+<a href="import.html">Загрузка из Excel</a>
+<a href="signs.html">Таблички для столов</a>
+<a href="app/sign.html">Свой макет с QR-кодом</a></div>
+<div><h2>Подключение</h2><a href="setup.html">Как подключиться</a>
+<a href="faq.html">Вопросы и ответы</a>
+<a href="contact.html">Связаться с Асланом</a>
+<a href="terms.html">Условия использования</a>
+<a href="delete.html">Удаление данных</a></div></nav>
+<div class="credit"><span>© QR Menu · Aslan Sadriev</span><a href="mailto:deid69died@gmail.com">deid69died@gmail.com</a></div></div></footer></body></html>
