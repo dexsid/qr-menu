@@ -9,9 +9,9 @@
 <title>Табличка для стола · QR Menu</title>
 <meta name="description" content="Соберите и скачайте макет таблички со ссылкой на меню, логотипом заведения и номером стола.">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="sign.css">
+<link rel="stylesheet" href="sign.css?v=2">
 <script defer src="qrcodegen.js"></script>
-<script defer src="sign.js"></script>
+<script defer src="sign.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -33,7 +33,7 @@
   </figure>
   <noscript>Для создания таблички включите JavaScript в браузере.</noscript>
   <form autocomplete="off" id="designer" novalidate>
-    <fieldset class="design">
+    <fieldset class="design" disabled>
       <legend>Оформление</legend>
       <div class="themes">
         <label><input type="radio" name="theme" value="sun" checked><span><i></i>Закат</span></label>
@@ -48,7 +48,7 @@
       </div>
       <p id="contrast" class="warning" role="status"></p>
     </fieldset>
-    <fieldset class="identity">
+    <fieldset class="identity" disabled>
       <legend class="sr">Данные заведения</legend>
       <label>Заведение<input id="name" type="text" maxlength="40" value="Saffron" placeholder="Название кафе или ресторана" required></label>
       <label>Номер стола<input id="table" type="text" maxlength="10" value="7" placeholder="Без номера"></label>
@@ -63,17 +63,17 @@
       </div>
       <p class="warning wide" id="file-error" role="status"></p>
     </fieldset>
-    <fieldset class="link">
+    <fieldset class="link" disabled>
       <legend class="sr">Адрес меню</legend>
       <label>Ссылка на меню<input id="url" type="url" placeholder="https://cafe.kz/menu" inputmode="url" spellcheck="false" autocapitalize="off" required aria-describedby="hint url-error"></label>
       <p id="hint">Скопируйте адрес гостевого меню из кабинета. Номер стола печатается на табличке. Гость укажет его при заказе.</p>
       <p id="url-error" role="status" class="warning"></p>
     </fieldset>
     <div class="actions">
-      <button id="save" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Скачать табличку</button>
-      <button id="qr-only" type="button">Только QR-код</button>
+      <button id="save" type="submit" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Скачать табличку</button>
+      <button id="qr-only" type="button" disabled>Только QR-код</button>
     </div>
-    <p id="result" role="status" tabindex="-1"></p>
+    <p id="result" role="status" tabindex="-1" class="loading">Загружаем редактор. Если загрузка прервалась, обновите страницу.</p>
     <p class="note">PNG · 1200 × 1800 пикселей · 10 × 15 см<br>Логотип и ссылка обрабатываются в вашем браузере.</p>
   </form>
 </main>

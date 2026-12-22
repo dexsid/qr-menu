@@ -370,6 +370,15 @@
     if(preset==='wheat'){id('name').value='Бидай';id('table').value='12';}
     if(preset==='cherry'){id('name').value='Вишня';id('table').value='4';}
   }
-  faces.then(update);
-  window.addEventListener('pageshow',update);
+  if (!window.qrcodegen?.QrCode) {
+    id('result').classList.remove('loading');
+    id('result').textContent='Не удалось загрузить генератор QR-кода. Проверьте соединение и обновите страницу.';
+    return;
+  }
+  // Only enable inputs after the generator and submit handler are available.
+  form.querySelectorAll('fieldset, #save, #qr-only').forEach(control=>{ control.disabled=false; });
+  id('result').classList.remove('loading');
+  update();
+  faces.then(render);
+  window.addEventListener('pageshow',event=>{ if(event.persisted)update(); });
 })();
