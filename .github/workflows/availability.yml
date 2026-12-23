@@ -44,7 +44,7 @@ jobs:
           for path in app/ app/flow.css app/flow.js app/sign.html app/sign.css app/sign.js app/qrcodegen.js \
                       menu.css clear.js how.html guest.html admin.html analytics.html menu.html setup.html \
                       contact.html import.html menu-example.xlsx styles.html signs.html faq.html terms.html \
-                      delete.html maintenance.html mark.svg robots.txt sitemap.xml media/table-menu.jpg \
+                      delete.html maintenance.html mark.svg robots.txt sitemap.xml media/restaurant-menu.jpg \
                       media/placard-1.webp media/placard-2.webp media/placard-3.webp media/navy.webp \
                       media/navy-mini.webp media/rose-mini.webp media/brunch-mini.webp; do
             check "$path" 200

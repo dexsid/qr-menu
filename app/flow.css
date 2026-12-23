@@ -158,6 +158,9 @@ textarea::placeholder{color:var(--soft);opacity:1}
 .history img{width:40px;height:40px}
 .history summary:focus-visible{outline-offset:-3px}
 #desk[data-tab=sales] button{margin-top:auto}
+#desk .join{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--rust);min-height:44px;padding-top:5px;font-size:14px;font-weight:580;text-align:center}
+#desk .join svg{width:16px;transform:rotate(-90deg)}
+#desk .join:hover{text-decoration:underline}
 .themes{gap:8px;margin:20px 0 16px}
 .themes button{flex:1;min-height:44px;font-size:14px;border-radius:12px;border:1px solid var(--line);color:var(--ink);gap:6px}
 .themes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink)}

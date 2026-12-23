@@ -114,7 +114,8 @@ function sales(){
   return `<h3>Продажи за сеанс</h3>${stats()}
     ${history ? '<div class="history">'+history+'</div>' : '<p>Здесь будут чеки, оплату которых подтвердил администратор.</p>'}
     ${screen==='paid' ? el('new',forward('Ещё один заказ'),'main') : screen==='pending' ?
-      el('inbox',forward('К заказу со стола 7'),'main') : el('guest',forward('К меню гостя'),'plain')}`;
+      el('inbox',forward('К заказу со стола 7'),'main') : el('guest',forward('К меню гостя'),'plain')}
+    ${screen==='paid' ? '<a class="join" href="../setup.html">Стоимость и подключение QR Menu'+svg('next')+'</a>' : ''}`;
 }
 function editor(){
   const themes=Object.entries(styles).map(([key,label])=>el('theme','<i></i>'+label,'',
